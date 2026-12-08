@@ -1,36 +1,38 @@
-/* Alfirdows bar: a slim "Alfirdows" link at the top of every Alfirdows website.
+/* Alfirdows link: a quiet "Alfirdows" line at the very bottom of every Alfirdows website.
  * Add this one line before </body> on any site:
  *   <script src="https://alfirdows.github.io/bar.js" defer></script>
- * Changing this file updates the bar on every site at once.
+ * Changing this file updates every site at once.
+ * It leaves room for a site's fixed bottom tab bar so the line is never covered.
  */
 (function () {
-  if (window.__alfBar || location.hostname !== "alfirdows.github.io" && !/[?&]alfbar/.test(location.search) && location.protocol !== "file:") return;
+  if (window.__alfBar) return;
   window.__alfBar = 1;
-  var L = { en: 1, ar: 1, ur: 1, fr: 1, id: 1, tr: 1, bn: 1 };
-  function lang() {
-    var l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
-    try { var s = localStorage.getItem("alfirdows-lang"); if (!document.documentElement.lang && s) l = s; } catch (e) {}
-    return L[l] ? l : "en";
+  var SUN = '<svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="alfg" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#F6E6B0"/><stop offset=".55" stop-color="#D9B65E"/><stop offset="1" stop-color="#A8822E"/></radialGradient></defs><circle cx="32" cy="34" r="17" fill="url(#alfg)"/><path d="M10 48h44" stroke="#1B4D3A" stroke-width="5" stroke-linecap="round"/></svg>';
+  function bottomBarHeight(host) {
+    var h = 0, vh = innerHeight, vw = innerWidth, all = document.body.getElementsByTagName("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i]; if (el === host) continue;
+      var cs = getComputedStyle(el); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) continue;
+      var r = el.getBoundingClientRect();
+      if (r.height > 0 && r.height < vh * 0.35 && r.width > vw * 0.5 && r.bottom >= vh - 40 && r.top > vh * 0.5) h = Math.max(h, vh - r.top);
+    }
+    return h;
   }
   function build() {
     if (document.getElementById("alfirdows-bar")) return;
     var host = document.createElement("div");
-    host.id = "alfirdows-bar";
-    host.className = "alfirdows-home";
+    host.id = "alfirdows-bar"; host.className = "alfirdows-home";
     var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
-    var l = lang(), rtl = l === "ar" || l === "ur";
     root.innerHTML =
       '<style>:host{all:initial;display:block}' +
-      '.b{display:flex;align-items:center;justify-content:flex-start;gap:12px;height:36px;padding:0 max(16px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #E4EAE6;font:600 13px/1 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F2A20;-webkit-font-smoothing:antialiased}' +
-      'a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px;padding:6px 8px;margin:0 -8px;border-radius:999px;transition:background .2s}' +
-      'a:hover{background:#F5F8F6}a:focus-visible{outline:2px solid #8C6B1F;outline-offset:1px}' +
-      '.n{font-weight:800;letter-spacing:-.01em;font-size:14px}' +
-      'svg{flex:none}' +
-      '@media print{.b{display:none}}</style>' +
-      '<div class="b" dir="' + (rtl ? "rtl" : "ltr") + '">' +
-      '<a href="https://alfirdows.github.io/" aria-label="Alfirdows"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="g" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#F6E6B0"/><stop offset=".55" stop-color="#D9B65E"/><stop offset="1" stop-color="#A8822E"/></radialGradient></defs><circle cx="32" cy="34" r="17" fill="url(#g)"/><path d="M10 48h44" stroke="#0F2A20" stroke-width="5" stroke-linecap="round"/></svg><span class="n">Alfirdows</span></a>' +
-      "</div>";
-    document.body.insertBefore(host, document.body.firstChild);
+      '.b{display:flex;justify-content:center;padding:22px 16px 26px;font:600 13px/1 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}' +
+      'a{display:inline-flex;align-items:center;gap:7px;color:#0F2A20;text-decoration:none;padding:8px 12px;border-radius:999px;opacity:.72;transition:opacity .2s,background .2s}' +
+      'a:hover{opacity:1;background:rgba(15,42,32,.05)}a:focus-visible{outline:2px solid #8C6B1F;outline-offset:2px;opacity:1}' +
+      '.n{font-weight:800;letter-spacing:-.01em;font-size:13.5px}@media print{.b{display:none}}</style>' +
+      '<div class="b"><a href="https://alfirdows.github.io/">' + SUN + '<span class="n">Alfirdows</span></a></div>';
+    document.body.appendChild(host);
+    function pad() { var h = bottomBarHeight(host); host.style.paddingBottom = h ? (h + 4) + "px" : "0"; }
+    pad(); addEventListener("resize", pad); setTimeout(pad, 1500);
   }
-  if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
