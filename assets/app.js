@@ -18,7 +18,7 @@
     var q = new URLSearchParams(location.search).get("lang"); if (q && T[q]) return q;
     try { var s = localStorage.getItem("alfirdows-lang"); if (s && T[s]) return s; } catch (e) {}
     var n = navigator.languages || [navigator.language || "en"];
-    for (var i = 0; i < n.length; i++) { var k = String(n[i]).slice(0, 2).toLowerCase(); if (k === "ms") k = "id"; if (T[k]) return k; }
+    for (var i = 0; i < n.length; i++) { var k = String(n[i]).slice(0, 2).toLowerCase(); if (T[k]) return k; }
     return "en";
   }
   var lang = pickLang(), repos = FALLBACK;
@@ -51,9 +51,9 @@
     }).join("");
 
     var sel = $("#siteSel"), keep = sel.value;
-    sel.innerHTML = list.map(function (s) { return '<option value="' + esc(s.key) + '">' + esc(s.title) + "</option>"; }).join("") +
-      '<option value="">' + esc(t.anySite) + "</option>";
-    if (keep !== undefined) sel.value = keep;
+    sel.innerHTML = '<option value="">' + esc(t.anySite) + "</option>" +
+      list.map(function (s) { return '<option value="' + esc(s.key) + '">' + esc(s.title) + "</option>"; }).join("");
+    sel.value = keep || "";
     if (sel.selectedIndex < 0) sel.selectedIndex = 0;
   }
 
@@ -78,36 +78,115 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.open) { box.open = false; box.querySelector("summary").focus(); } });
   }
 
-  /* Share your idea */
+  /* Share your idea: one message box, an optional topic, an optional screenshot */
+  var shot = null; /* data:image/jpeg;base64,... */
+  function toast(msg) {
+    var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    document.body.appendChild(t); requestAnimationFrame(function () { t.classList.add("on"); });
+    setTimeout(function () { t.classList.remove("on"); setTimeout(function () { t.remove(); }, 300); }, 4200);
+  }
+  /* shrink any picture to a light JPEG (max 900px wide) so it stays well inside the free storage */
+  function toJpeg(src, done) {
+    var img = new Image();
+    img.onload = function () {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.min(1, 900 / w);
+      if (h * k > 2400) k = 2400 / h;
+      var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      var q = 0.72, out = c.toDataURL("image/jpeg", q);
+      while (out.length > 550000 && q > 0.35) { q -= 0.12; out = c.toDataURL("image/jpeg", q); }
+      done(out.length <= 590000 ? out : null);
+    };
+    img.onerror = function () { done(null); };
+    img.src = src;
+  }
+  function setShot(dataUrl) {
+    shot = dataUrl || null;
+    $("#shotPrev").hidden = !shot; $("#shotAdd").hidden = !!shot;
+    if (shot) $("#shotImg").src = shot; else $("#shotImg").removeAttribute("src");
+  }
   function setupForm() {
-    var f = $("#ideaForm"), msg = $("#formMsg"), btn = $("#sendBtn"), siteField = $("#siteField");
-    function kind() { return f.querySelector("input[name=kind]:checked").value; }
-    function sync() { siteField.hidden = kind() === "idea"; }
-    f.addEventListener("change", function (e) { if (e.target.name === "kind") sync(); });
-    sync();
+    var f = $("#ideaForm"), msg = $("#formMsg"), btn = $("#sendBtn");
+    $("#shotFile").addEventListener("change", function () {
+      var file = this.files && this.files[0]; this.value = ""; if (!file || !/^image\//.test(file.type)) return;
+      var r = new FileReader(); r.onload = function () { toJpeg(r.result, setShot); }; r.readAsDataURL(file);
+    });
+    $("#shotRm").addEventListener("click", function () { setShot(null); $("#shotFile").focus(); });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var t = T[lang], body = f.body.value.trim();
       msg.textContent = "";
       if (f.website.value) return; /* bots fill the hidden field */
       if (body.length < 5) { msg.textContent = t.short; f.body.focus(); return; }
-      var data = { kind: kind(), body: body, lang: lang,
-        site: kind() === "idea" ? null : (f.site.value || null),
-        name: f.name.value.trim() || null, contact: f.contact.value.trim() || null };
+      var site = f.site.value || null;
+      var data = { kind: site ? "feedback" : "idea", site: site, body: body, lang: lang,
+        name: f.name.value.trim() || null, contact: f.contact.value.trim() || null, shot: shot,
+        page: (location.pathname + location.hash).slice(0, 200) };
       btn.disabled = true; f.classList.add("busy"); btn.querySelector("[data-t]").textContent = t.sending;
       fetch(IDEAS_URL, { method: "POST", headers: { "apikey": IDEAS_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); f.classList.add("sent"); $("#againBtn").focus(); })
         .catch(function () { msg.textContent = t.err; })
         .then(function () { btn.disabled = false; f.classList.remove("busy"); btn.querySelector("[data-t]").textContent = T[lang].send; });
     });
-    $("#againBtn").addEventListener("click", function () { f.reset(); sync(); f.classList.remove("sent"); f.body.focus(); });
-    /* sparkle rays for the thank-you animation */
+    $("#againBtn").addEventListener("click", function () { f.reset(); setShot(null); f.classList.remove("sent"); f.body.focus(); });
     var burst = f.querySelector(".burst");
     for (var i = 0; i < 10; i++) { var r = document.createElement("i"); r.className = "ray"; r.style.setProperty("--a", (i * 36) + "deg"); burst.appendChild(r); }
   }
 
+  /* Shake to report (phones): picture of the screen, then straight to the form */
+  var H2C = null;
+  function h2c() {
+    if (window.html2canvas) return Promise.resolve();
+    if (!H2C) H2C = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "assets/vendor/h2c.min.js"; s.onload = ok; s.onerror = function () { H2C = null; no(); }; document.head.appendChild(s); });
+    return H2C;
+  }
+  function snap() {
+    return h2c().then(function () {
+      var W = innerWidth, H = innerHeight;
+      return window.html2canvas(document.body, { x: scrollX, y: scrollY, width: W, height: H, windowWidth: W, windowHeight: H,
+        scale: Math.min(2, devicePixelRatio || 1), useCORS: true, logging: false, backgroundColor: "#ffffff",
+        ignoreElements: function (el) { return el.classList && (el.classList.contains("toast") || el.classList.contains("flash")); } });
+    }).then(function (c) { return new Promise(function (ok) { toJpeg(c.toDataURL("image/jpeg", 0.9), ok); }); });
+  }
+  var busySnap = false;
+  function shakeReport() {
+    if (busySnap || $("#ideaForm").classList.contains("sent")) return; busySnap = true;
+    snap().catch(function () { return null; }).then(function (img) {
+      var fl = document.createElement("div"); fl.className = "flash"; document.body.appendChild(fl); setTimeout(function () { fl.remove(); }, 600);
+      if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+      if (img) setShot(img);
+      $("#idea").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { $("#body").focus({ preventScroll: true }); }, 600);
+      if (img) toast(T[lang].shaken);
+      busySnap = false;
+    });
+  }
+  function setupShake() {
+    var touch = matchMedia("(pointer:coarse)").matches && typeof DeviceMotionEvent !== "undefined";
+    if (!touch) return;
+    var needAsk = typeof DeviceMotionEvent.requestPermission === "function", armed = false, n = 0, t = 0, last = 0;
+    function onMotion(e) {
+      var now = Date.now(), f = 0, l = e.acceleration;
+      if (l && (l.x != null || l.y != null)) f = Math.hypot(l.x || 0, l.y || 0, l.z || 0);
+      else { var a = e.accelerationIncludingGravity; if (!a) return; f = Math.abs(Math.hypot(a.x || 0, a.y || 0, a.z || 0) - 9.81); }
+      if (f > 11 && now - t > 120) { if (now - t > 1000) n = 0; n++; t = now; if (n >= 3 && now - last > 4000) { last = now; n = 0; shakeReport(); } }
+    }
+    function arm() { if (!armed) { addEventListener("devicemotion", onMotion); armed = true; } }
+    $("#shakeHint").hidden = false;
+    if (!needAsk) { arm(); return; }
+    /* iPhone asks permission once, from a tap */
+    var b = $("#shakeOn"); b.hidden = false;
+    b.addEventListener("click", function () {
+      DeviceMotionEvent.requestPermission().then(function (r) { if (r === "granted") { arm(); b.hidden = true; try { localStorage.setItem("alfirdows-shake", "1"); } catch (e) {} } }).catch(function () {});
+    });
+    try { if (localStorage.getItem("alfirdows-shake") === "1") document.addEventListener("click", function once() {
+      document.removeEventListener("click", once, true);
+      DeviceMotionEvent.requestPermission().then(function (r) { if (r === "granted") { arm(); b.hidden = true; } }).catch(function () {});
+    }, true); } catch (e) {}
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    setupLang(); setupForm();
+    setupLang(); setupForm(); setupShake();
     var top = $("#top");
     addEventListener("scroll", function () { top.classList.toggle("scrolled", scrollY > 8); }, { passive: true });
     var c = null; try { c = JSON.parse(localStorage.getItem(CACHE) || "null"); } catch (e) {}

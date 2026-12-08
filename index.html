@@ -19,8 +19,8 @@
 <body>
 <a class="skip" href="#websites" data-t="cta1">Explore the websites</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <radialGradient id="sunG" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#FFE3A1"/><stop offset=".55" stop-color="#F2A33A"/><stop offset="1" stop-color="#D9731C"/></radialGradient>
- <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="url(#sunG)"/><path d="M10 48h44" stroke="#141B34" stroke-width="4" stroke-linecap="round"/></symbol>
+ <radialGradient id="sunG" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#F6E6B0"/><stop offset=".55" stop-color="#D9B65E"/><stop offset="1" stop-color="#A8822E"/></radialGradient>
+ <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="url(#sunG)"/><path d="M10 48h44" stroke="#0F2A20" stroke-width="4" stroke-linecap="round"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
@@ -49,8 +49,8 @@
   <p class="hadith"><span data-t="hadith"></span><br><a href="https://sunnah.com/bukhari:2790" target="_blank" rel="noopener" data-t="src">Sahih al-Bukhari 2790</a></p>
  </div>
  <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 64 C260 22 470 104 760 66 S1220 26 1440 62 V120 H0Z" fill="#EEF0F4" opacity=".7"/>
-  <path d="M0 92 C300 62 540 122 820 92 S1230 66 1440 90 V120 H0Z" fill="#F5F6F8"/>
+  <path d="M0 64 C260 22 470 104 760 66 S1220 26 1440 62 V120 H0Z" fill="#EDF2EF" opacity=".7"/>
+  <path d="M0 92 C300 62 540 122 820 92 S1230 66 1440 90 V120 H0Z" fill="#F5F8F6"/>
  </svg>
 </section>
 
@@ -73,17 +73,19 @@
   </div>
 
   <form class="box" id="ideaForm" novalidate>
-   <fieldset class="kinds" id="kinds">
-    <legend class="sr" data-t="idea">Share an idea</legend>
-    <label><input type="radio" name="kind" value="idea" checked><span data-t="kIdea">New website idea</span></label>
-    <label><input type="radio" name="kind" value="change"><span data-t="kChange">Change to a website</span></label>
-    <label><input type="radio" name="kind" value="feedback"><span data-t="kFeedback">Feedback</span></label>
-   </fieldset>
-   <label class="field" id="siteField" hidden><span class="lbl" data-t="whichSite">Which website?</span><select name="site" id="siteSel"></select></label>
    <label class="field"><span class="lbl" data-t="msgLabel">Your message</span><textarea name="body" id="body" maxlength="2000" required></textarea></label>
+   <label class="field"><span class="lbl"><span data-t="aboutLabel">What is it about?</span><i data-t="optional">optional</i></span><select name="site" id="siteSel"></select></label>
    <div class="two">
     <label class="field"><span class="lbl"><span data-t="nameLabel">Your name</span><i data-t="optional">optional</i></span><input name="name" maxlength="80" autocomplete="name"></label>
     <label class="field"><span class="lbl"><span data-t="contactLabel">Email</span><i data-t="optional">optional</i></span><input name="contact" type="email" maxlength="120" autocomplete="email" inputmode="email"><span class="hint" data-t="contactHint"></span></label>
+   </div>
+   <div class="field shot" id="shotField">
+    <span class="lbl"><span data-t="shotLabel">Screenshot</span><i data-t="optional">optional</i></span>
+    <div class="shotrow">
+     <label class="shotadd" id="shotAdd"><input type="file" id="shotFile" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span data-t="shotAdd">Add a screenshot</span></label>
+     <div class="shotprev" id="shotPrev" hidden><img id="shotImg" alt=""><button type="button" class="shotrm" id="shotRm" data-t="shotRemove">Remove</button></div>
+    </div>
+    <p class="hint shake" id="shakeHint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 8v8M21 8v8"/></svg><span><span data-t="shakeHint"></span> <button type="button" class="linkbtn" id="shakeOn" data-t="shakeOn" hidden>Turn on shake to report</button></span></p>
    </div>
    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
    <div class="send">
@@ -94,7 +96,7 @@
 
    <div class="done" aria-live="polite">
     <div class="burst" aria-hidden="true">
-     <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45" fill="none" stroke="#C46A12" stroke-width="4" stroke-linecap="round" transform="rotate(-90 50 50)"/><path class="tick" d="M31 51l13 13 26-28" fill="none" stroke="#141B34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45" fill="none" stroke="#8C6B1F" stroke-width="4" stroke-linecap="round" transform="rotate(-90 50 50)"/><path class="tick" d="M31 51l13 13 26-28" fill="none" stroke="#0F2A20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <h3 data-t="thanks">Thank you.</h3>
     <p data-t="thanks2"></p>

@@ -21,14 +21,14 @@
     var l = lang(), rtl = l === "ar" || l === "ur";
     root.innerHTML =
       '<style>:host{all:initial;display:block}' +
-      '.b{display:flex;align-items:center;justify-content:flex-start;gap:12px;height:36px;padding:0 max(16px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #E6E8EE;font:600 13px/1 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:#141B34;-webkit-font-smoothing:antialiased}' +
+      '.b{display:flex;align-items:center;justify-content:flex-start;gap:12px;height:36px;padding:0 max(16px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #E4EAE6;font:600 13px/1 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F2A20;-webkit-font-smoothing:antialiased}' +
       'a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px;padding:6px 8px;margin:0 -8px;border-radius:999px;transition:background .2s}' +
-      'a:hover{background:#F5F6F8}a:focus-visible{outline:2px solid #C46A12;outline-offset:1px}' +
+      'a:hover{background:#F5F8F6}a:focus-visible{outline:2px solid #8C6B1F;outline-offset:1px}' +
       '.n{font-weight:800;letter-spacing:-.01em;font-size:14px}' +
       'svg{flex:none}' +
       '@media print{.b{display:none}}</style>' +
       '<div class="b" dir="' + (rtl ? "rtl" : "ltr") + '">' +
-      '<a href="https://alfirdows.github.io/" aria-label="Alfirdows"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="g" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#FFE3A1"/><stop offset=".55" stop-color="#F2A33A"/><stop offset="1" stop-color="#D9731C"/></radialGradient></defs><circle cx="32" cy="34" r="17" fill="url(#g)"/><path d="M10 48h44" stroke="#141B34" stroke-width="5" stroke-linecap="round"/></svg><span class="n">Alfirdows</span></a>' +
+      '<a href="https://alfirdows.github.io/" aria-label="Alfirdows"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="g" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#F6E6B0"/><stop offset=".55" stop-color="#D9B65E"/><stop offset="1" stop-color="#A8822E"/></radialGradient></defs><circle cx="32" cy="34" r="17" fill="url(#g)"/><path d="M10 48h44" stroke="#0F2A20" stroke-width="5" stroke-linecap="round"/></svg><span class="n">Alfirdows</span></a>' +
       "</div>";
     document.body.insertBefore(host, document.body.firstChild);
   }
