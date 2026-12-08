@@ -12,6 +12,7 @@ window.ALF_OWNER = "alfirdows";
 
 /* Old repository name -> new repository name. */
 window.ALF_MOVED = {
+  "tuhfa-": "tuhfa",
   // "fastaqim": "new-name",
 };
 
@@ -31,7 +32,7 @@ window.ALF_SITES = {
     /* An open book with rays: knowledge that lights up. */
     icon: '<path d="M24 16c-4-3-10-3.5-15-2v22c5-1.5 11-1 15 2 4-3 10-3.5 15-2V14c-5-1.5-11-1-15 2z"/><path d="M24 16v22"/><path d="M24 4v4M15 6.5l2 3.2M33 6.5l-2 3.2"/>'
   },
-  "tuhfa-": {
+  "tuhfa": {
     title: "Tuhfat al-Atfal", ar: "تحفة الأطفال", meaning: "A gift for children",
     /* A wrapped gift. */
     icon: '<rect x="9" y="21" width="30" height="18" rx="3"/><rect x="7" y="15" width="34" height="7" rx="2"/><path d="M24 15v24"/><path d="M24 15c-3-6-10-7-10-2 0 3 6 2 10 2zM24 15c3-6 10-7 10-2 0 3-6 2-10 2z"/>'
