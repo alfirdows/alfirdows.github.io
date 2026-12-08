@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alfirdows</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/sites.js"></script>
+<script>
+/* Any address that doesn't exist comes back to the Alfirdows home page.
+   A renamed website (see ALF_MOVED in assets/sites.js) goes to its new address. */
+(function(){var p=location.pathname.split("/").filter(Boolean),m=window.ALF_MOVED||{},k=(p[0]||"").toLowerCase(),t="/";
+for(var o in m){if(o.toLowerCase()===k){p[0]=m[o];t="/"+p.join("/")+(location.pathname.slice(-1)==="/"?"/":"")+location.search+location.hash;break}}
+location.replace(t)})();
+</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;color:#141B34;display:grid;place-items:center;min-height:100vh;margin:0}</style>
+</head><body><p><a href="/">Alfirdows</a></p></body></html>

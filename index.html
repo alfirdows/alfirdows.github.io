@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alfirdows</title>
+<meta name="description" content="Alfirdows: free, ad-free websites for learning the Quran, knowing Allah through His Names, and growing a little every day.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://alfirdows.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alfirdows">
+<meta property="og:description" content="Free, ad-free websites for learning the Quran, knowing Allah through His Names, and growing a little every day.">
+<meta property="og:url" content="https://alfirdows.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#websites" data-t="cta1">Explore the websites</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="sunG" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#FFE3A1"/><stop offset=".55" stop-color="#F2A33A"/><stop offset="1" stop-color="#D9731C"/></radialGradient>
+ <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="url(#sunG)"/><path d="M10 48h44" stroke="#141B34" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top" id="top">
+ <div class="wrap bar">
+  <a class="logo" href="./" aria-label="Alfirdows"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Alfirdows</span></a>
+  <nav class="tabs" id="tabs" aria-label="Websites"></nav>
+  <details class="lang" id="langBox">
+   <summary><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="sr" data-t="lang">Language</span><span id="langCur">English</span></summary>
+   <ul id="langList"></ul>
+  </details>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="sun" aria-hidden="true"></div>
+ <div class="in">
+  <span class="eyebrow" data-t="eyebrow">Free · No ads · For everyone</span>
+  <h1 data-t="title">Aim for the highest garden.</h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="ctas">
+   <a class="btn dark" href="#websites"><span data-t="cta1">Explore the websites</span></a>
+   <a class="btn ghost" href="#idea"><span data-t="cta2">Share your idea</span></a>
+  </div>
+  <p class="hadith"><span data-t="hadith"></span><br><a href="https://sunnah.com/bukhari:2790" target="_blank" rel="noopener" data-t="src">Sahih al-Bukhari 2790</a></p>
+ </div>
+ <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 64 C260 22 470 104 760 66 S1220 26 1440 62 V120 H0Z" fill="#EEF0F4" opacity=".7"/>
+  <path d="M0 92 C300 62 540 122 820 92 S1230 66 1440 90 V120 H0Z" fill="#F5F6F8"/>
+ </svg>
+</section>
+
+<section class="block alt" id="websites" aria-labelledby="sitesTitle">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 id="sitesTitle" data-t="sitesTitle">Everything we build</h2><p data-t="sitesSub"></p></div>
+   <span class="pill" id="count"></span>
+  </div>
+  <div id="sites"></div>
+ </div>
+</section>
+
+<section class="block" id="idea" aria-labelledby="ideaTitle">
+ <div class="wrap idea">
+  <div class="intro">
+   <h2 id="ideaTitle" data-t="ideaTitle">Share your idea</h2>
+   <p data-t="ideaSub"></p>
+   <div class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><rect x="2" y="7" width="20" height="5" rx="1.5"/><path d="M12 22V7"/><path d="M12 7C10.5 4 7 3.5 7 6c0 1.5 3 1 5 1zM12 7c1.5-3 5-3.5 5-1 0 1.5-3 1-5 1z"/></svg><span data-t="free"></span></div>
+  </div>
+
+  <form class="box" id="ideaForm" novalidate>
+   <fieldset class="kinds" id="kinds">
+    <legend class="sr" data-t="idea">Share an idea</legend>
+    <label><input type="radio" name="kind" value="idea" checked><span data-t="kIdea">New website idea</span></label>
+    <label><input type="radio" name="kind" value="change"><span data-t="kChange">Change to a website</span></label>
+    <label><input type="radio" name="kind" value="feedback"><span data-t="kFeedback">Feedback</span></label>
+   </fieldset>
+   <label class="field" id="siteField" hidden><span class="lbl" data-t="whichSite">Which website?</span><select name="site" id="siteSel"></select></label>
+   <label class="field"><span class="lbl" data-t="msgLabel">Your message</span><textarea name="body" id="body" maxlength="2000" required></textarea></label>
+   <div class="two">
+    <label class="field"><span class="lbl"><span data-t="nameLabel">Your name</span><i data-t="optional">optional</i></span><input name="name" maxlength="80" autocomplete="name"></label>
+    <label class="field"><span class="lbl"><span data-t="contactLabel">Email</span><i data-t="optional">optional</i></span><input name="contact" type="email" maxlength="120" autocomplete="email" inputmode="email"><span class="hint" data-t="contactHint"></span></label>
+   </div>
+   <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+   <div class="send">
+    <button class="btn dark" type="submit" id="sendBtn"><i class="spin" aria-hidden="true"></i><span data-t="send">Send</span></button>
+    <span class="msg" id="formMsg" role="status" aria-live="polite"></span>
+   </div>
+   <p class="priv" data-t="privacy"></p>
+
+   <div class="done" aria-live="polite">
+    <div class="burst" aria-hidden="true">
+     <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="45" fill="none" stroke="#C46A12" stroke-width="4" stroke-linecap="round" transform="rotate(-90 50 50)"/><path class="tick" d="M31 51l13 13 26-28" fill="none" stroke="#141B34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3 data-t="thanks">Thank you.</h3>
+    <p data-t="thanks2"></p>
+    <button class="btn ghost" type="button" id="againBtn" data-t="again">Send another</button>
+   </div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <a class="logo" href="./"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Alfirdows</span></a>
+  <nav id="footNav" aria-label="Websites"></nav>
+  <span><span data-t="footFree"></span> <span data-t="footNew"></span></span>
+ </div>
+</footer>
+
+<script src="assets/sites.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
