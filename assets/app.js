@@ -53,6 +53,7 @@
     var sel = $("#siteSel"), keep = sel.value;
     sel.innerHTML = '<option value="">' + esc(t.anySite) + "</option>" +
       list.map(function (s) { return '<option value="' + esc(s.key) + '">' + esc(s.title) + "</option>"; }).join("");
+    if (window.ALF_TODAY) window.ALF_TODAY(lang);
     sel.value = keep || "";
     if (sel.selectedIndex < 0) sel.selectedIndex = 0;
   }

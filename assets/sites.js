@@ -41,3 +41,9 @@ window.ALF_SITES = {
 
 /* Emblem for a new website that is not listed above yet. */
 window.ALF_DEFAULT_ICON = '<path d="M24 8l4.5 11.5L40 24l-11.5 4.5L24 40l-4.5-11.5L8 24l11.5-4.5z"/>';
+
+/* Buttons at the top of the home page. If Fastaqim is renamed, change these two links. */
+window.ALF_LINKS = {
+  quran: "https://alfirdows.github.io/fastaqim/#quran",
+  adhkar: "https://alfirdows.github.io/fastaqim/#dhikr"
+};
