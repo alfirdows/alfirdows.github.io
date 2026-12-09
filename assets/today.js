@@ -37,7 +37,7 @@
   /* Dates */
   function dates() {
     var now = new Date(), g = "", h = "";
-    try { g = new Intl.DateTimeFormat(loc() + "-u-ca-gregory", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now); } catch (e) { g = now.toDateString(); }
+    try { g = new Intl.DateTimeFormat(loc() + "-u-ca-gregory", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(now); } catch (e) { g = now.toDateString(); }
     try { h = new Intl.DateTimeFormat(loc() + "-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(now); } catch (e) { h = ""; }
     $("#tdHijri").textContent = h; $("#tdHijri").title = t().hijriNote; $("#tdHijriNote").textContent = t().hijriNote;
     $("#tdGreg").textContent = g;
@@ -65,6 +65,7 @@
   function setState(s) { $("#salah").setAttribute("data-s", s); }
   function showAsk(err) {
     data = null; clearInterval(timer); setState("ask");
+    $("#tdSalahBtn").classList.remove("has"); $("#tdPill").textContent = t().salah;
     var e = $("#tdErr"); e.textContent = err || ""; e.hidden = !err;
   }
   function nowIn(tz) { /* minutes since midnight in the place's own time zone */
@@ -93,6 +94,8 @@
     $("#tdSchool").innerHTML = '<option value="0">' + esc(T.asrStd) + '</option><option value="1">' + esc(T.asrHan) + "</option>";
     $("#tdSchool").value = String(place.school || 0);
     setState("times");
+    var pb = $("#tdSalahBtn"); pb.classList.add("has");
+    $("#tdPill").innerHTML = "<b>" + esc(T.p[next]) + " " + esc(hm(list[next])) + "</b> <i>" + esc(T.inT.replace("{t}", dur)) + "</i>";
     clearInterval(timer); timer = setInterval(function () { if (data) showTimes(); }, 30000);
   }
   function setupSalah() {
@@ -157,12 +160,26 @@
     $("#tdAdhkar").href = LINKS.adhkar || "https://alfirdows.github.io/fastaqim/#dhikr";
   }
 
+  /* Small pop-overs: open over the page, so nothing below moves */
+  var POPS = [["#tdSalahBtn", "#salah"], ["#tdAyahBtn", "#tdAyah"], ["#tdHadBtn", "#tdHadCard"]];
+  function closeAll(except) { POPS.forEach(function (p) { if (p[1] !== except) { $(p[1]).hidden = true; $(p[0]).setAttribute("aria-expanded", "false"); } }); }
+  function setupPops() {
+    POPS.forEach(function (p) {
+      $(p[0]).addEventListener("click", function () {
+        var el = $(p[1]), open = el.hidden; closeAll(p[1]); el.hidden = !open; this.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open && p[1] === "#salah" && !data && !place) setTimeout(function () { $("#tdGeo").focus(); }, 30);
+      });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".pop,.chip")) closeAll(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  }
+
   var started = false;
   window.ALF_TODAY = function (l) {
     lang = TD[l] ? l : "en";
     if (!$("#today")) return;
     words(); dates(); ayah(); hadith();
-    if (!started) { started = true; setupSalah(); }
+    if (!started) { started = true; setupPops(); setupSalah(); }
     else if (data) showTimes(); else { var e = $("#tdErr"); if (!e.hidden) e.hidden = true; }
   };
 })();

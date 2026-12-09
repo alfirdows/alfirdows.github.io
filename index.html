@@ -37,22 +37,20 @@
 
 <main>
 <section class="today" id="today" aria-labelledby="tdTitle">
- <div class="wrap">
+ <div class="wrap strip">
   <h2 class="sr" id="tdTitle" data-td="today">Today</h2>
-  <div class="tdtop">
-   <div class="dates">
-    <span class="hij" id="tdHijri"></span><span class="gd" id="tdGreg"></span>
-    <span class="hnote" id="tdHijriNote"></span>
-   </div>
-   <div class="quick">
-    <a class="qbtn" id="tdQuran" href="https://alfirdows.github.io/fastaqim/#quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span data-td="quran">Quran</span></a>
-    <a class="qbtn" id="tdAdhkar" href="https://alfirdows.github.io/fastaqim/#dhikr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-td="adhkar">Adhkar</span></a>
-   </div>
+  <div class="dates" id="tdDates"><span class="hij" id="tdHijri"></span><span class="gd" id="tdGreg"></span></div>
+  <button type="button" class="chip spill" id="tdSalahBtn" aria-expanded="false" aria-controls="salah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span id="tdPill" data-td="salah">Prayer times</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="chips">
+   <button type="button" class="chip" id="tdAyahBtn" aria-expanded="false" aria-controls="tdAyah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="lg" data-td="ayah">Ayah of the day</span><span class="sm" data-td="ayahS">Ayah</span></button>
+   <button type="button" class="chip" id="tdHadBtn" aria-expanded="false" aria-controls="tdHadCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/></svg><span class="lg" data-td="hadith">Hadith of the day</span><span class="sm" data-td="hadithS">Hadith</span></button>
+   <a class="chip gold" id="tdQuran" href="https://alfirdows.github.io/fastaqim/#quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span data-td="quran">Quran</span></a>
+   <a class="chip gold" id="tdAdhkar" href="https://alfirdows.github.io/fastaqim/#dhikr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-td="adhkar">Adhkar</span></a>
   </div>
 
-  <div class="salah" id="salah" data-s="ask">
+  <div class="pop salah" id="salah" data-s="ask" hidden>
    <div class="shead">
-    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-td="salah">Prayer times</span></h3>
+    <h3 data-td="salah">Prayer times</h3>
     <div class="splace s-times"><span class="pl" id="tdPlace"></span><span class="tz" id="tdTz"></span><button type="button" class="linkbtn" id="tdChange" data-td="change">Change place</button></div>
    </div>
    <div class="s-ask">
@@ -74,24 +72,23 @@
     </div>
     <p class="tip" data-td="tip"></p>
    </div>
+   <p class="hnote" id="tdHijriNote"></p>
   </div>
 
-  <div class="tdgrid">
-   <article class="tdcard" id="tdAyah">
-    <div class="tdh"><span data-td="ayah">Ayah of the day</span><a id="tdAyahRef" target="_blank" rel="noopener"></a></div>
-    <p class="qar" id="tdAr" lang="ar" dir="rtl"></p>
-    <p class="qtr" id="tdTr" dir="auto"></p>
-    <p class="err" id="tdAyahErr" data-td="ayahErr" hidden></p>
-    <a class="more" id="tdAyahGo" target="_blank" rel="noopener"><span data-td="onQuran">Read on Quran.com</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-   </article>
-   <article class="tdcard" id="tdHadCard">
-    <div class="tdh"><span data-td="hadith">Hadith of the day</span><a id="tdHadRef" target="_blank" rel="noopener"></a></div>
-    <p class="narr" id="tdNarr" lang="en" dir="ltr"></p>
-    <blockquote class="hq" id="tdHad" lang="en" dir="ltr"></blockquote>
-    <p class="note" id="tdHadNote" hidden></p>
-    <a class="more" id="tdHadGo" target="_blank" rel="noopener"><span data-td="onSunnah">Read on sunnah.com</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-   </article>
-  </div>
+  <article class="pop" id="tdAyah" hidden>
+   <div class="tdh"><span data-td="ayah">Ayah of the day</span><a id="tdAyahRef" target="_blank" rel="noopener"></a></div>
+   <p class="qar" id="tdAr" lang="ar" dir="rtl"></p>
+   <p class="qtr" id="tdTr" dir="auto"></p>
+   <p class="err" id="tdAyahErr" data-td="ayahErr" hidden></p>
+   <a class="more" id="tdAyahGo" target="_blank" rel="noopener"><span data-td="onQuran">Read on Quran.com</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
+  <article class="pop" id="tdHadCard" hidden>
+   <div class="tdh"><span data-td="hadith">Hadith of the day</span><a id="tdHadRef" target="_blank" rel="noopener"></a></div>
+   <p class="narr" id="tdNarr" lang="en" dir="ltr"></p>
+   <blockquote class="hq" id="tdHad" lang="en" dir="ltr"></blockquote>
+   <p class="note" id="tdHadNote" hidden></p>
+   <a class="more" id="tdHadGo" target="_blank" rel="noopener"><span data-td="onSunnah">Read on sunnah.com</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
  </div>
 </section>
 
