@@ -82,11 +82,6 @@
 
   /* Share your idea: one message box, an optional topic, an optional screenshot */
   var shot = null; /* data:image/jpeg;base64,... */
-  function toast(msg) {
-    var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
-    document.body.appendChild(t); requestAnimationFrame(function () { t.classList.add("on"); });
-    setTimeout(function () { t.classList.remove("on"); setTimeout(function () { t.remove(); }, 300); }, 4200);
-  }
   /* shrink any picture to a light JPEG (max 900px wide) so it stays well inside the free storage */
   function toJpeg(src, done) {
     var img = new Image();
@@ -135,56 +130,13 @@
     for (var i = 0; i < 10; i++) { var r = document.createElement("i"); r.className = "ray"; r.style.setProperty("--a", (i * 36) + "deg"); burst.appendChild(r); }
   }
 
-  /* Shake to report (phones): picture of the screen, then straight to the form */
-  var H2C = null;
-  function h2c() {
-    if (window.html2canvas) return Promise.resolve();
-    if (!H2C) H2C = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "assets/vendor/h2c.min.js"; s.onload = ok; s.onerror = function () { H2C = null; no(); }; document.head.appendChild(s); });
-    return H2C;
-  }
-  function snap() {
-    return h2c().then(function () {
-      var W = innerWidth, H = innerHeight;
-      return window.html2canvas(document.body, { x: scrollX, y: scrollY, width: W, height: H, windowWidth: W, windowHeight: H,
-        scale: Math.min(2, devicePixelRatio || 1), useCORS: true, logging: false, backgroundColor: "#ffffff",
-        ignoreElements: function (el) { return el.classList && (el.classList.contains("toast") || el.classList.contains("flash")); } });
-    }).then(function (c) { return new Promise(function (ok) { toJpeg(c.toDataURL("image/jpeg", 0.9), ok); }); });
-  }
-  var busySnap = false;
-  function shakeReport() {
-    if (busySnap || $("#ideaForm").classList.contains("sent")) return; busySnap = true;
-    snap().catch(function () { return null; }).then(function (img) {
-      var fl = document.createElement("div"); fl.className = "flash"; document.body.appendChild(fl); setTimeout(function () { fl.remove(); }, 600);
-      if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
-      if (img) setShot(img);
-      $("#idea").scrollIntoView({ behavior: "smooth", block: "start" });
-      setTimeout(function () { $("#body").focus({ preventScroll: true }); }, 600);
-      if (img) toast(T[lang].shaken);
-      busySnap = false;
-    });
-  }
+  /* Shake to report itself lives in report.js, shared by every site. Here: the line under the form. */
   function setupShake() {
-    var touch = matchMedia("(pointer:coarse)").matches && typeof DeviceMotionEvent !== "undefined";
-    if (!touch) return;
-    var needAsk = typeof DeviceMotionEvent.requestPermission === "function", armed = false, n = 0, t = 0, last = 0;
-    function onMotion(e) {
-      var now = Date.now(), f = 0, l = e.acceleration;
-      if (l && (l.x != null || l.y != null)) f = Math.hypot(l.x || 0, l.y || 0, l.z || 0);
-      else { var a = e.accelerationIncludingGravity; if (!a) return; f = Math.abs(Math.hypot(a.x || 0, a.y || 0, a.z || 0) - 9.81); }
-      if (f > 11 && now - t > 120) { if (now - t > 1000) n = 0; n++; t = now; if (n >= 3 && now - last > 4000) { last = now; n = 0; shakeReport(); } }
-    }
-    function arm() { if (!armed) { addEventListener("devicemotion", onMotion); armed = true; } }
+    if (!window.ALF_REPORT || !matchMedia("(pointer:coarse)").matches || typeof DeviceMotionEvent === "undefined") return;
     $("#shakeHint").hidden = false;
-    if (!needAsk) { arm(); return; }
-    /* iPhone asks permission once, from a tap */
-    var b = $("#shakeOn"); b.hidden = false;
-    b.addEventListener("click", function () {
-      DeviceMotionEvent.requestPermission().then(function (r) { if (r === "granted") { arm(); b.hidden = true; try { localStorage.setItem("alfirdows-shake", "1"); } catch (e) {} } }).catch(function () {});
-    });
-    try { if (localStorage.getItem("alfirdows-shake") === "1") document.addEventListener("click", function once() {
-      document.removeEventListener("click", once, true);
-      DeviceMotionEvent.requestPermission().then(function (r) { if (r === "granted") { arm(); b.hidden = true; } }).catch(function () {});
-    }, true); } catch (e) {}
+    var b = $("#shakeOn"); if (!ALF_REPORT.canAsk) return;
+    var on = false; try { on = localStorage.getItem("alfirdows-shake") === "1"; } catch (e) {}
+    b.hidden = on; b.addEventListener("click", function () { ALF_REPORT.turnOn(function (ok) { b.hidden = ok; }); });
   }
 
   document.addEventListener("DOMContentLoaded", function () {

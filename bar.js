@@ -5,6 +5,7 @@
  *   1. a small "by Alfirdows" beside or under the site's own name, seen without scrolling and taking no extra space
  *   2. "Made by Alfirdows" in the site's own menu, where it has one
  *   3. a quiet "Made by Alfirdows" line at the very bottom, never covered by a fixed tab bar
+ *   4. shake to report and "Report a problem" (report.js), on sites that do not have their own
  * Changing this file updates every site at once.
  */
 (function () {
@@ -53,14 +54,17 @@
       '.b{display:flex;justify-content:center;padding:22px 16px 26px;font:600 13px/1 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}' +
       'a{display:inline-flex;align-items:center;gap:7px;color:#0F2A20;text-decoration:none;padding:8px 12px;border-radius:999px;opacity:.8;transition:opacity .2s,background .2s}' +
       'a:hover{opacity:1;background:rgba(15,42,32,.05)}a:focus-visible{outline:2px solid #8C6B1F;outline-offset:2px;opacity:1}' +
+      '.b{flex-wrap:wrap}.r{font:inherit;color:#0F2A20;border:0;background:none;padding:8px 12px;cursor:pointer;opacity:.8;text-decoration:underline;text-underline-offset:3px}.r[hidden]{display:none}' +
       '.n{font-weight:700;letter-spacing:-.01em;font-size:13.5px}@media print{.b{display:none}}</style>' +
-      '<div class="b"><a href="' + HOME + '">' + SUN + '<span class="n"></span></a></div>';
+      '<div class="b"><a href="' + HOME + '">' + SUN + '<span class="n"></span></a><button type="button" class="r" hidden></button></div>';
     document.body.appendChild(host);
+    var rep = root.querySelector(".r"); rep.onclick = function () { ALF_REPORT.open(); };
     var name = root.querySelector(".n"), timer = 0, pull = 0, pad = 0, bar = 0;
     /* Only changes the page when a number really changed, and never clears it first: clearing made the page jump while scrolling */
     function fit() {
       timer = 0;
       if (name.textContent !== made()) name.textContent = made();
+      if (window.ALF_REPORT && rep.textContent !== ALF_REPORT.title()) { rep.textContent = ALF_REPORT.title(); rep.hidden = false; }
       var top = host.getBoundingClientRect().top + pull, gap = top - lowest(document.body, host, -1e9);
       var p = gap > 16 ? Math.round(gap - 8) : 0; /* sit right after the last card */
       bar = Math.max(bar, bottomBarHeight()); /* a tab bar that is hidden for a moment still needs its room */
@@ -139,6 +143,10 @@
   function start() {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     build(); watchMenus();
+    /* Fastaqim and The 99 Names of Allah have their own report form and shake */
+    if (!/^\/(fastaqim|99-names-of-allah)\//i.test(location.pathname)) {
+      var s = document.createElement("script"); s.src = HOME + "report.js"; document.head.appendChild(s);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
