@@ -37,6 +37,7 @@ html[lang=bn] body,html[lang=bn] body *{font-family:Manrope,"Hind Siliguri",sans
 .ti{display:grid;place-items:center;color:var(--acc);flex:none}
 .ti svg{width:22px;height:22px}
 .lang{position:relative;flex:none}
+#alf-flag+.lang{margin-inline-start:-12px}
 .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:border-color .2s}
 .lang summary:hover{border-color:#C9D4CE}
 .lang summary::-webkit-details-marker{display:none}
@@ -152,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);fo
   .top{top:-56px}
   .bar{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:8px 12px}
   .bar>.logo,.bar>.lang{height:38px;align-items:center}.lang summary{height:38px}
-  .logo{order:1}.lang{order:2;margin-inline-start:auto}
+  .logo{order:1}.lang,#alf-flag{order:2}.lang{margin-inline-start:auto}#alf-flag+.lang{margin-inline-start:-8px}
   .tabs{order:3;flex-basis:100%;justify-content:flex-start;margin:0 -10px;gap:0;-webkit-mask-image:none;mask-image:none}
   .tab{flex:1 0 68px;flex-direction:column;gap:5px;padding:2px 0;font-size:11.5px;line-height:1.3;font-weight:700;color:var(--ink)}
   .tab:hover{background:none}
@@ -180,10 +181,6 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);fo
 .shotrm,.linkbtn{border:0;background:none;padding:4px 0;font-weight:700;font-size:14px;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .hint.shake{display:flex;gap:9px;align-items:flex-start;margin-top:12px;line-height:1.5}
 .hint.shake svg{flex:none;width:18px;height:18px;color:var(--gold);margin-top:1px}
-.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90;animation:flash .5s ease-out}
-@keyframes flash{0%{opacity:.85}100%{opacity:0}}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:min(92vw,460px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14.5px;font-weight:600;box-shadow:0 18px 40px -14px rgba(15,42,32,.55);opacity:0;transition:opacity .25s,transform .25s;z-index:95;text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* Today: one slim row (dates, prayer pill, ayah, hadith, Quran, Adhkar). Details open over the page, so nothing below moves. */
 .today{position:relative;z-index:15;background:#fff;border-bottom:1px solid var(--line)}
