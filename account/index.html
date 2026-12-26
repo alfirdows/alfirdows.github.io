@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Account · Alfirdows</title>
+<meta name="description" content="One free, private account for every Alfirdows site.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://alfirdows.github.io/account/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F2A20; --ink2:#3D544B; --muted:#5C7068; --faint:#6B7F77;
+  --bg:#FFFFFF; --soft:#F5F8F6; --soft2:#EDF2EF; --line:#E4EAE6; --line2:#D5DED9;
+  --accent:#C9A24A; --accent-ink:#8C6B1F; --accent-soft:rgba(201,162,74,.18); --green:#1B4D3A; --green2:#143B2C;
+  --danger:#B4232C; --ok:#1B4D3A;
+  --r:14px; --r-lg:24px;
+  --shadow:0 1px 2px rgba(15,42,32,.04),0 8px 28px -12px rgba(15,42,32,.12);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;display:flex;flex-direction:column}
+html[lang=ar] body,html[lang=fa] body,html[lang=ar] input,html[lang=fa] input,html[lang=ar] button,html[lang=fa] button{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:0}
+html[lang=ur] body,html[lang=ur] input,html[lang=ur] button{font-family:"Noto Nastaliq Urdu","IBM Plex Sans Arabic",serif;letter-spacing:0}
+html[lang=ur] body{line-height:2.05}
+html[lang=bn] body,html[lang=bn] input,html[lang=bn] button{font-family:"Hind Siliguri",Manrope,sans-serif;letter-spacing:0}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif!important}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2.5px solid var(--accent-ink);outline-offset:2px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.015em;font-family:Manrope,sans-serif!important}
+.brand svg{width:26px;height:26px;flex:none}
+.brand .sep{width:1px;height:18px;background:var(--line2);margin:0 2px}
+.brand .sub{font-weight:600;color:var(--muted);letter-spacing:0}
+html[lang=ar] .brand .sub,html[lang=fa] .brand .sub,html[lang=ur] .brand .sub,html[lang=bn] .brand .sub{font-family:inherit}
+.bar .sp{flex:1}
+.toplink{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:9px}
+.toplink:hover{color:var(--ink);background:var(--soft)}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.lang>button:hover{border-color:var(--line2)}
+.lang>button svg{width:17px;height:17px;color:var(--muted)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 8px);list-style:none;margin:0;padding:6px;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:30}
+.lang ul[hidden]{display:none}
+.lang li button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;border:0;background:none;padding:9px 12px;border-radius:9px;font-size:15px}
+.lang li button:hover{background:var(--soft)}
+.lang li button[aria-checked=true]{font-weight:700}
+.lang li button[aria-checked=true]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:40px 24px 56px}
+.view{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.view[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- sign-in ---------- */
+.auth{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch;min-height:620px}
+.story{position:relative;overflow:hidden;background:var(--soft);border-radius:var(--r-lg);padding:52px 52px 44px;display:flex;flex-direction:column}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+html[lang=ar] .eyebrow,html[lang=fa] .eyebrow,html[lang=ur] .eyebrow,html[lang=bn] .eyebrow{letter-spacing:0;text-transform:none;font-size:14px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.story h1{font-size:clamp(32px,3.4vw,44px);line-height:1.12;letter-spacing:-.028em;font-weight:800;margin:20px 0 14px;max-width:15ch}
+html[lang=ar] .story h1,html[lang=fa] .story h1,html[lang=bn] .story h1{letter-spacing:0;line-height:1.35}
+html[lang=ur] .story h1{letter-spacing:0;line-height:1.85;font-weight:600;font-size:clamp(28px,3vw,38px)}
+.story .lead{font-size:17px;color:var(--muted);max-width:40ch;margin:0}
+.works{margin-top:40px}
+.works h2{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+html[lang=ar] .works h2,html[lang=fa] .works h2,html[lang=ur] .works h2,html[lang=bn] .works h2{letter-spacing:0;text-transform:none;font-size:14px}
+.sites{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px;max-width:440px}
+.sites li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 10px 10px;min-width:0}
+html[dir=rtl] .sites li{padding:10px 10px 10px 14px}
+.glyph{flex:none;width:44px;height:44px;border-radius:11px;background:#FBF5E6;display:grid;place-items:center;color:var(--accent-ink)}
+.glyph svg{width:25px;height:25px}
+.sites b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sites small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+html[lang=ur] .sites small{line-height:2}
+.note{margin-top:auto;padding-top:36px;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);max-width:46ch}
+.note svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--ink)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:48px 48px 40px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
+.card .inner{width:100%;max-width:380px;margin:0 auto}
+.card h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
+html[lang=ar] .card h2,html[lang=fa] .card h2,html[lang=ur] .card h2,html[lang=bn] .card h2{letter-spacing:0;line-height:1.6}
+.card .sub{color:var(--muted);margin:0 0 28px;font-size:15.5px}
+.gwrap{min-height:44px;display:flex;justify-content:center}
+.gbtn{width:100%;height:48px;border-radius:999px;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;font-weight:600;transition:background .15s,border-color .15s}
+.gbtn:hover{background:var(--soft);border-color:#C9D4CE}
+.gbtn svg{width:19px;height:19px}
+.or{display:flex;align-items:center;gap:14px;margin:24px 0;color:var(--faint);font-size:13.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.field{display:block;margin-bottom:16px}
+.field>span{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;margin-bottom:7px}
+.field>span small{font-weight:500;color:var(--faint);font-size:12.5px}
+.inp{position:relative;display:block}
+.inp input{width:100%;height:50px;border-radius:12px;border:1px solid var(--line2);background:#fff;padding:0 16px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.inp input::placeholder{color:#7F9189}
+.inp input:hover{border-color:#C9D4CE}
+.inp input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px var(--accent-soft)}
+.inp input[aria-invalid=true]{border-color:var(--danger)}
+.inp input[type=email]{direction:ltr;text-align:start}
+html[dir=rtl] .inp input[type=email]{text-align:right}
+.inp .eye{position:absolute;inset-inline-end:6px;top:6px;height:38px;padding:0 12px;border:0;border-radius:9px;background:none;font-size:13.5px;font-weight:700;color:var(--muted)}
+.inp .eye:hover{background:var(--soft);color:var(--ink)}
+.inp.pw input{padding-inline-end:96px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);cursor:pointer;user-select:none}
+.check input{appearance:none;-webkit-appearance:none;margin:0;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);background:#fff;display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s}
+.check input:checked{background:var(--green);border-color:var(--green)}
+.check input:checked::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.link{border:0;background:none;padding:0;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.link:hover{color:var(--accent-ink)}
+.btn{position:relative;width:100%;height:52px;border-radius:999px;border:0;background:var(--green);color:#fff;font-size:16px;font-weight:700;letter-spacing:.005em;transition:background .15s,transform .1s}
+.btn:hover{background:var(--green2)}
+.btn:active{transform:scale(.99)}
+.btn[disabled]{opacity:.75;cursor:progress}
+.btn .spin{display:none;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite;position:absolute;inset-inline-start:20px;top:17px}
+.btn[aria-busy=true] .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.msg{min-height:24px;margin:14px 0 0;font-size:14px;text-align:center;color:var(--muted)}
+.msg.err{color:var(--danger)}
+.msg.good{color:var(--ok)}
+.sec .msg:empty{min-height:0;margin:0}
+.switch{margin:22px 0 0;text-align:center;font-size:14.5px;color:var(--muted)}
+.switch .link{margin-inline-start:6px;font-size:14.5px}
+
+/* ---------- account ---------- */
+.acct{max-width:860px;margin:0 auto}
+.hello{display:flex;align-items:center;gap:22px;margin:4px 0 36px}
+.mono{flex:none;width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;letter-spacing:.03em;position:relative;font-family:Manrope,sans-serif!important;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--line)}
+.mono::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid #fff;bottom:1px;inset-inline-end:1px}
+.hello h1{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.022em;margin:0 0 4px;font-weight:800}
+html[lang=ar] .hello h1,html[lang=fa] .hello h1,html[lang=ur] .hello h1,html[lang=bn] .hello h1{letter-spacing:0;line-height:1.6}
+.hello p{margin:0;color:var(--muted);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;color:var(--ink2)}
+.chip svg{width:14px;height:14px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid #EADCB5;background:#FBF5E6;border-radius:var(--r);padding:14px 18px;margin:0 0 24px;font-size:15px}
+.banner[hidden]{display:none}
+.sec{border:1px solid var(--line);border-radius:20px;background:#fff;margin-bottom:18px;overflow:hidden}
+.sec>header{padding:22px 26px 0}
+.sec h2{font-size:18px;letter-spacing:-.01em;margin:0;font-weight:800}
+html[lang=ur] .sec h2{font-weight:600}
+.sec>header p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.sec .body{padding:18px 26px 24px}
+.slist{list-style:none;margin:0;padding:0 10px 10px}
+.slist li{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:14px}
+.slist li:hover{background:var(--soft)}
+.slist .glyph{width:48px;height:48px;border-radius:13px}
+.slist .tx{flex:1;min-width:0}
+.slist b{display:block;font-size:15.5px;font-weight:700}
+.slist small{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--line2);flex:none}
+.dot.on{background:var(--accent)}
+.open{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:14px;font-weight:700;text-decoration:none;flex:none}
+.open:hover{border-color:var(--ink)}
+.open svg{width:14px;height:14px}
+html[dir=rtl] .open svg{transform:scaleX(-1)}
+.inline{display:flex;gap:10px;align-items:flex-end}
+.inline .field{flex:1;margin:0}
+.btn2{height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:700;font-size:15px;flex:none;max-width:100%}
+.gonly .or,.gonly #aForm .field,.gonly #aForgot,.gonly #aGo,.gonly .switch{display:none}.gonly #aRow{justify-content:center;margin-top:18px}
+.btn2:hover{background:var(--green2)}
+.btn2.ghost,.btn2.ghost:hover{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn2.ghost:hover{border-color:var(--ink)}
+.btn2.danger,.btn2.danger:hover{background:#fff;color:var(--danger);border-color:#EBC5C8}
+.btn2.danger:hover{border-color:var(--danger)}
+.btn2.danger.solid,.btn2.danger.solid:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.tog b{font-weight:600;font-size:15px}
+.sw{position:relative;width:52px;height:30px;flex:none;border-radius:999px;border:0;background:var(--line2);padding:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.3,.7,.2,1)}
+.sw[aria-checked=true]{background:var(--green)}
+.sw[aria-checked=true]::after{transform:translateX(22px)}
+html[dir=rtl] .sw[aria-checked=true]::after{transform:translateX(-22px)}
+.fine{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.langs button{height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;text-align:start;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+.langs button:hover{border-color:var(--line2)}
+.langs button[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.langs button[aria-checked=true]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.langs [lang=ar],.langs [lang=fa],.langs [lang=ur]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.langs [lang=ur]{font-family:"Noto Nastaliq Urdu",serif;font-size:14px}
+.langs [lang=bn]{font-family:"Hind Siliguri",sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.split{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.split:first-child{border-top:0;padding-top:0}
+.split b{display:block;font-size:15px;font-weight:700}
+.split p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:56ch}
+.confirm{margin-top:14px;padding:16px;border-radius:14px;background:#FCF3F3;border:1px solid #F1D3D5}
+.confirm[hidden]{display:none}
+.confirm p{margin:0 0 12px;font-size:14.5px;color:#5B1E22}
+.skel{max-width:860px;margin:0 auto}
+.sk{background:linear-gradient(90deg,var(--soft) 0,var(--soft2) 50%,var(--soft) 100%);background-size:200% 100%;animation:sh 1.4s infinite;border-radius:14px}
+@keyframes sh{to{background-position:-200% 0}}
+
+.pv{max-width:860px;margin:28px auto 0;border:1px solid var(--line);border-radius:20px;background:#fff}
+.pv summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;font-weight:700;font-size:15.5px;border-radius:20px}
+.pv summary::-webkit-details-marker{display:none}
+.pv summary::after{content:"";width:8px;height:8px;flex:none;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.pv[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.pv ul{margin:0;padding:0 24px 22px;list-style:none;display:grid;gap:10px;color:var(--ink2);font-size:14.5px}
+.pv li{position:relative;padding-inline-start:18px}
+.pv li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.age{margin:14px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+
+/* ---------- reset ---------- */
+.solo{max-width:480px;margin:24px auto 0}
+
+footer{border-top:1px solid var(--line)}
+footer .in{max-width:1120px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--faint)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:920px){
+  .auth{grid-template-columns:1fr;min-height:0}
+  .card{order:-1}
+  .story{padding:36px 32px}
+  .story h1{max-width:none}
+}
+@media (max-width:600px){
+  main{padding:20px 16px 40px}
+  .bar{padding:0 16px;gap:8px}
+  .brand .sep,.brand .sub,.toplink{display:none}
+  .card{padding:32px 22px 28px;border-radius:20px}
+  .story{padding:28px 22px;border-radius:20px}
+  .sites{grid-template-columns:1fr}
+  .hello{gap:16px;margin-bottom:26px}
+  .mono{width:58px;height:58px;font-size:20px}
+  .sec>header{padding:20px 20px 0}
+  .sec .body{padding:16px 20px 20px}
+  .slist{padding:0 4px 8px}
+  .slist li{padding:12px;gap:12px}
+  .slist .glyph{width:44px;height:44px}
+  .inline{flex-direction:column;align-items:stretch}
+  .split{grid-template-columns:1fr}
+  .split .btn2{justify-self:start}
+  .langs{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><radialGradient id="sunG" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#F6E6B0"/><stop offset=".55" stop-color="#D9B65E"/><stop offset="1" stop-color="#A8822E"/></radialGradient></defs>
+  <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="url(#sunG)"/><path d="M10 48h44" stroke="#0F2A20" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="https://alfirdows.github.io/" aria-label="Alfirdows"><svg><use href="#mark"/></svg><span>Alfirdows</span><span class="sep" aria-hidden="true"></span><span class="sub" data-t="account">Account</span></a>
+    <span class="sp"></span>
+    <a class="toplink" href="https://alfirdows.github.io/" data-t="allSites">All sites</a>
+    <div class="lang" id="langBox">
+      <button type="button" id="langBtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9z"/></svg><span id="langCur">English</span></button>
+      <ul id="langList" role="menu" hidden></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- loading -->
+  <section class="view skel" id="vLoad" aria-busy="true">
+    <div class="sk" style="height:72px;width:72px;border-radius:50%;margin-bottom:20px"></div>
+    <div class="sk" style="height:30px;width:55%;margin-bottom:12px"></div>
+    <div class="sk" style="height:18px;width:35%;margin-bottom:40px"></div>
+    <div class="sk" style="height:220px;margin-bottom:18px;border-radius:20px"></div>
+    <div class="sk" style="height:140px;border-radius:20px"></div>
+  </section>
+
+  <!-- sign in / create account -->
+  <section class="view" id="vAuth" hidden>
+    <div class="auth">
+      <div class="story">
+        <span class="eyebrow"><i></i><span data-t="eyebrow">Alfirdows account</span></span>
+        <h1 data-t="hero">One account for every Alfirdows site.</h1>
+        <p class="lead" data-t="heroSub">Sign in once and continue on any of them, from any device.</p>
+        <div class="works">
+          <h2 data-t="worksOn">Works on</h2>
+          <ul class="sites" id="authSites"></ul>
+        </div>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 1 1 8 0v2.5"/></svg><span data-t="privacy">Your progress stays on your device.</span></p>
+      </div>
+
+      <div class="card">
+        <div class="inner">
+          <h2 id="aTitle">Sign in</h2>
+          <p class="sub" id="aSub">Welcome back. Sign in to continue.</p>
+          <div class="gwrap" id="gSlot"></div>
+          <div class="or"><span data-t="orEmail">or with email</span></div>
+          <form id="aForm" novalidate>
+            <label class="field" id="nameField" hidden><span data-t="name">Your name</span><span class="inp"><input id="aName" type="text" autocomplete="name" maxlength="60"></span></label>
+            <label class="field"><span data-t="email">Email</span><span class="inp"><input id="aEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required placeholder="name@example.com"></span></label>
+            <label class="field"><span><span data-t="password">Password</span><small id="pwHint" data-t="pwHint" hidden>At least 8 characters</small></span>
+              <span class="inp pw"><input id="aPw" type="password" autocomplete="current-password" required minlength="8"><button type="button" class="eye" data-eye="aPw" data-t="show">Show</button></span></label>
+            <div class="row" id="aRow">
+              <label class="check"><input type="checkbox" id="aRem" checked><span data-t="remember">Keep me signed in on this device</span></label>
+              <button type="button" class="link" id="aForgot" data-t="forgot">Forgot password?</button>
+            </div>
+            <button class="btn" id="aGo" type="submit"><span class="spin" aria-hidden="true"></span><span id="aGoT">Sign in</span></button>
+            <p class="msg" id="aMsg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="switch"><span id="swQ">New here?</span><button type="button" class="link" id="swBtn">Create an account</button></p>
+          <p class="age" data-t="priv4"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- account -->
+  <section class="view acct" id="vAcct" hidden>
+    <div class="hello">
+      <div class="mono" id="mono" aria-hidden="true">A</div>
+      <div>
+        <h1 id="hHello">As-salāmu ʿalaykum</h1>
+        <p class="ltr" id="hEmail"></p>
+        <div class="meta"><span class="chip" id="hProv"></span><span class="chip" id="hSince"></span></div>
+      </div>
+    </div>
+
+    <div class="banner" id="delBanner" hidden><span id="delText"></span><button type="button" class="btn2 ghost" id="keepBtn" data-t="keep">Keep my account</button></div>
+
+    <section class="sec" aria-labelledby="sSites">
+      <header><h2 id="sSites" data-t="yourSites">Your sites</h2><p data-t="sitesNote">You are signed in on all of them.</p></header>
+      <ul class="slist" id="siteList"></ul>
+    </section>
+
+    <section class="sec" aria-labelledby="sProfile">
+      <header><h2 id="sProfile" data-t="profile">Profile</h2><p data-t="nameNote">Shown only to you, on every Alfirdows site.</p></header>
+      <div class="body">
+        <form class="inline" id="nameForm"><label class="field"><span data-t="name">Your name</span><span class="inp"><input id="pName" type="text" autocomplete="name" maxlength="60"></span></label><button class="btn2" type="submit" id="nameSave" data-t="save">Save</button></form>
+        <p class="msg" id="nameMsg" role="status" aria-live="polite" style="text-align:start"></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="sSync">
+      <header><h2 id="sSync" data-t="sync">Progress sync</h2></header>
+      <div class="body">
+        <div class="tog"><b id="syncLbl" data-t="syncOn">Keep a copy of my progress in my account</b><button type="button" class="sw" role="switch" id="syncSw" aria-checked="true" aria-labelledby="syncLbl"></button></div>
+        <p class="fine" data-t="syncNote">Only small things, like bookmarks and progress.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="sLang">
+      <header><h2 id="sLang" data-t="language">Language</h2><p data-t="langNote">Used on every Alfirdows site.</p></header>
+      <div class="body"><div class="langs" id="langGrid" role="radiogroup" aria-labelledby="sLang"></div></div>
+    </section>
+
+    <section class="sec" aria-labelledby="sSec">
+      <header><h2 id="sSec" data-t="security">Sign-in and security</h2></header>
+      <div class="body">
+        <div id="pwBox">
+          <form class="inline" id="pwForm"><label class="field"><span data-t="newPw">New password</span><span class="inp pw"><input id="pNew" type="password" autocomplete="new-password" minlength="8"><button type="button" class="eye" data-eye="pNew" data-t="show">Show</button></span></label><button class="btn2" type="submit" data-t="changePw">Change password</button></form>
+          <p class="msg" id="pwMsg" role="status" aria-live="polite" style="text-align:start"></p>
+        </div>
+        <p class="fine" id="gNote" data-t="googleNote" hidden style="margin:0 0 6px">You sign in with Google.</p>
+        <div class="acts"><button type="button" class="btn2 ghost" id="outBtn" data-t="signOut">Sign out</button><button type="button" class="btn2 ghost" id="outAllBtn" data-t="signOutAll">Sign out on all devices</button></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="sData">
+      <header><h2 id="sData" data-t="yourData">Your data</h2></header>
+      <div class="body">
+        <div class="split"><div><b data-t="download">Download my data</b><p data-t="downloadNote">A copy of everything your account keeps.</p></div><button type="button" class="btn2 ghost" id="dlBtn" data-t="download">Download my data</button></div>
+        <div class="split"><div><b data-t="del">Delete my account</b><p data-t="delNote">Removed after 30 days.</p></div><button type="button" class="btn2 danger" id="delBtn" data-t="del">Delete my account</button></div>
+        <div class="confirm" id="delConfirm" hidden><p data-t="delNote">Removed after 30 days.</p><div class="acts" style="margin:0"><button type="button" class="btn2 danger solid" id="delYes" data-t="delYes">Yes, delete in 30 days</button><button type="button" class="btn2 ghost" id="delNo" data-t="cancel">Cancel</button></div></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- new password after "forgot password" -->
+  <section class="view solo" id="vReset" hidden>
+    <div class="card">
+      <h2 data-t="resetTitle">Choose a new password</h2>
+      <p class="sub" data-t="resetSub">You will stay signed in on this device.</p>
+      <form id="rForm" novalidate>
+        <label class="field"><span><span data-t="newPw">New password</span><small data-t="pwHint">At least 8 characters</small></span><span class="inp pw"><input id="rPw" type="password" autocomplete="new-password" minlength="8"><button type="button" class="eye" data-eye="rPw" data-t="show">Show</button></span></label>
+        <button class="btn" type="submit" id="rGo"><span class="spin" aria-hidden="true"></span><span data-t="savePw">Save password</span></button>
+        <p class="msg" id="rMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <details class="pv" id="privacy">
+    <summary data-t="privTitle">Privacy in plain words</summary>
+    <ul><li data-t="priv1"></li><li data-t="priv2"></li><li data-t="syncNote"></li><li data-t="priv3"></li><li data-t="delNote"></li><li data-t="priv4"></li></ul>
+  </details>
+</main>
+
+<footer><div class="in"><span>© <span id="yr">2026</span> Alfirdows</span><span data-t="footer">Free · No ads · Private by design</span></div></footer>
+
+<script src="../assets/sites.js?v=20261227"></script>
+<script src="i18n.js?v=1"></script>
+<script src="alfirdows-account.js"></script>
+<script>
+(function(){
+'use strict';
+var I = window.ALF_I18N, L = I.langs.map(function(x){return x[0]}), RTL = {ar:1,ur:1,fa:1};
+var $ = function(id){return document.getElementById(id)};
+var Q = new URLSearchParams(location.search);
+var PREVIEW = Q.get('preview'); /* signin | signup | account | reset  (design preview only, nothing real happens) */
+var NEXT = Q.get('next') ? ALF.safeNext(Q.get('next')) : null;
+if (NEXT && new URL(NEXT).pathname.indexOf('/account') === 0) NEXT = null; /* never send this page to itself */
+var mode = PREVIEW === 'signup' ? 'up' : 'in';
+var lang = (Q.get('lang') && L.indexOf(Q.get('lang')) > -1) ? Q.get('lang') : ALF.lang();
+var C = null, U = null, ACC = null;
+/* Email sign-up needs a mail sender in Supabase (Authentication > SMTP) before it can send confirmation letters to everyone.
+   Until then only Google is shown. When the sender is set, change this to true. */
+var EMAIL_READY = false;
+document.body.classList.toggle('gonly', !EMAIL_READY);
+var GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.6 13.2l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-8-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.2 0-11.5-4.1-13.4-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+var ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
+
+function t(k, v){ var r = I.s[k]; if(!r) return k; var s = r[L.indexOf(lang)] || r[0]; if(v) Object.keys(v).forEach(function(x){ s = s.replace('{'+x+'}', v[x]); }); return s; }
+function li(arr){ return arr[L.indexOf(lang)] || arr[0]; }
+function glyph(id){ var x = (window.ALF_SITES || {})[id]; return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (x ? x.icon : window.ALF_DEFAULT_ICON) + '</svg>'; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+function show(id){ ['vLoad','vAuth','vAcct','vReset'].forEach(function(v){ $(v).hidden = v !== id; }); }
+function say(el, text, kind){ el.textContent = text || ''; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+function busy(btn, on){ btn.disabled = on; btn.setAttribute('aria-busy', on ? 'true' : 'false'); }
+function initials(n){ var p = String(n||'').trim().split(/\s+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[p.length-1][0] : (p[0]||'?').slice(0,2)).toUpperCase(); }
+function fmtDate(d){ try { return new Intl.DateTimeFormat(lang, {year:'numeric', month:'long', day:'numeric'}).format(new Date(d)); } catch(e){ return new Date(d).toDateString(); } }
+function ago(d){
+  var s = (new Date(d).getTime() - Date.now()) / 1000, rt;
+  try { rt = new Intl.RelativeTimeFormat(lang, {numeric:'auto'}); } catch(e){ return fmtDate(d); }
+  var a = Math.abs(s);
+  if (a < 60) return rt.format(Math.round(s), 'second');
+  if (a < 3600) return rt.format(Math.round(s/60), 'minute');
+  if (a < 86400) return rt.format(Math.round(s/3600), 'hour');
+  if (a < 2592000) return rt.format(Math.round(s/86400), 'day');
+  if (a < 31536000) return rt.format(Math.round(s/2592000), 'month');
+  return rt.format(Math.round(s/31536000), 'year');
+}
+function errText(e){
+  var c = (e && (e.code || '')) + ' ' + (e && e.message || '') + ' ' + (e && e.status || '');
+  if (/invalid_credentials|Invalid login/i.test(c)) return t('errWrong');
+  if (/email_not_confirmed|not confirmed/i.test(c)) return t('errUnconfirmed');
+  if (/user_already_exists|already registered|email_exists/i.test(c)) return t('errExists');
+  if (/email_address_not_authorized|signup_disabled|email_provider_disabled|not authorized/i.test(c)) return t('errEmailOff');
+  if (/rate_limit|429|too many/i.test(c)) return t('errRate');
+  if (/weak_password|at least/i.test(c)) return t('errShort');
+  if (/Failed to fetch|NetworkError|load failed|network/i.test(c)) return t('errNet');
+  return t('errGeneric');
+}
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.dataset.t); });
+  document.title = t('account') + ' · Alfirdows';
+  $('langCur').textContent = I.langs[L.indexOf(lang)][1];
+  $('langList').innerHTML = I.langs.map(function(x){ return '<li><button type="button" role="menuitemradio" lang="'+x[0]+'" aria-checked="'+(x[0]===lang)+'" data-l="'+x[0]+'">'+esc(x[1])+'</button></li>'; }).join('');
+  $('langGrid').innerHTML = I.langs.map(function(x){ return '<button type="button" role="radio" lang="'+x[0]+'" aria-checked="'+(x[0]===lang)+'" data-l="'+x[0]+'">'+esc(x[1])+'</button>'; }).join('');
+  $('authSites').innerHTML = I.sites.map(function(s){ return '<li><span class="glyph">'+glyph(s.id)+'</span><span style="min-width:0"><b>'+esc(li(s.t))+'</b><small>'+esc(li(s.d))+'</small></span></li>'; }).join('');
+  document.querySelectorAll('[data-eye]').forEach(function(b){ b.textContent = $(b.dataset.eye).type === 'password' ? t('show') : t('hide'); });
+  drawMode();
+  if (U) drawAccount();
+}
+function setLang(l){
+  if (L.indexOf(l) < 0) return;
+  lang = l;
+  try { localStorage.setItem('alfirdows-lang', l); } catch(e){}
+  applyLang();
+  if (U && C && !PREVIEW) C.auth.updateUser({ data: { lang: l } }).catch(function(){});
+  if (!U) mountGoogle(true);
+}
+$('langBtn').onclick = function(e){ e.stopPropagation(); var u = $('langList'); u.hidden = !u.hidden; this.setAttribute('aria-expanded', String(!u.hidden)); };
+document.addEventListener('click', function(e){ if (!$('langBox').contains(e.target)) { $('langList').hidden = true; $('langBtn').setAttribute('aria-expanded','false'); } });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('langList').hidden) { $('langList').hidden = true; $('langBtn').focus(); } });
+$('langList').onclick = function(e){ var b = e.target.closest('[data-l]'); if (b) { $('langList').hidden = true; setLang(b.dataset.l); $('langBtn').focus(); } };
+$('langGrid').onclick = function(e){ var b = e.target.closest('[data-l]'); if (b) setLang(b.dataset.l); };
+document.addEventListener('click', function(e){ var b = e.target.closest('[data-eye]'); if (!b) return; var i = $(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? t('show') : t('hide'); });
+
+/* ---------- sign in / create account ---------- */
+function drawMode(){
+  var up = mode === 'up';
+  $('aTitle').textContent = up ? t('createTitle') : t('signIn');
+  $('aSub').textContent = !EMAIL_READY ? t('googleOnly') : up ? t('createSub') : t('welcome');
+  $('nameField').hidden = !up;
+  $('pwHint').hidden = !up;
+  $('aForgot').hidden = up;
+  $('aPw').autocomplete = up ? 'new-password' : 'current-password';
+  $('aGoT').textContent = up ? t('createBtn') : t('signIn');
+  $('swQ').textContent = up ? t('haveAcct') : t('newHere');
+  $('swBtn').textContent = up ? t('signIn') : t('createLink');
+}
+$('swBtn').onclick = function(){ mode = mode === 'up' ? 'in' : 'up'; say($('aMsg'), ''); drawMode(); (mode === 'up' ? $('aName') : $('aEmail')).focus(); };
+$('aRem').onchange = function(){ ALF.setRemember(this.checked); };
+
+function done(){ if (NEXT) { location.replace(NEXT); return; } boot(); }
+
+$('aForm').onsubmit = async function(e){
+  e.preventDefault();
+  var msg = $('aMsg'), btn = $('aGo'), em = $('aEmail').value.trim(), pw = $('aPw').value, nm = $('aName').value.trim();
+  $('aEmail').removeAttribute('aria-invalid'); $('aPw').removeAttribute('aria-invalid');
+  if (!em || !pw) { say(msg, t('errFields'), 'err'); (!em ? $('aEmail') : $('aPw')).setAttribute('aria-invalid','true'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { say(msg, t('errEmail'), 'err'); $('aEmail').setAttribute('aria-invalid','true'); return; }
+  if (mode === 'up' && pw.length < 8) { say(msg, t('errShort'), 'err'); $('aPw').setAttribute('aria-invalid','true'); return; }
+  if (PREVIEW) { say(msg, t('busy')); return; }
+  ALF.setRemember($('aRem').checked);
+  busy(btn, true); say(msg, t('busy'));
+  try {
+    var c = await ALF.client(), r;
+    if (mode === 'in') {
+      r = await c.auth.signInWithPassword({ email: em, password: pw });
+      if (r.error) throw r.error;
+      done();
+    } else {
+      r = await c.auth.signUp({ email: em, password: pw, options: { data: { display_name: nm || undefined, lang: lang }, emailRedirectTo: ALF.config.page } });
+      if (r.error) throw r.error;
+      if (r.data && r.data.session) { done(); return; }
+      if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) throw { code: 'user_already_exists' };
+      say(msg, t('checkInbox'), 'good');
+    }
+  } catch (err) { say(msg, errText(err), 'err'); }
+  finally { busy(btn, false); }
+};
+$('aForgot').onclick = async function(){
+  var msg = $('aMsg'), em = $('aEmail').value.trim();
+  if (!em) { say(msg, t('needEmail'), 'err'); $('aEmail').focus(); return; }
+  if (PREVIEW) { say(msg, t('resetSent'), 'good'); return; }
+  say(msg, t('busy'));
+  try { var c = await ALF.client(); var r = await c.auth.resetPasswordForEmail(em, { redirectTo: ALF.config.page }); if (r.error) throw r.error; say(msg, t('resetSent'), 'good'); }
+  catch (err) { say(msg, errText(err), 'err'); }
+};
+
+/* Google: Google's own button, so people see alfirdows.github.io (not a technical address). */
+function fallbackG(){
+  $('gSlot').innerHTML = '<button type="button" class="gbtn" id="gFb">' + GOOGLE_G + '<span>' + esc(t('google')) + '</span></button>';
+  $('gFb').onclick = async function(){
+    if (PREVIEW) return;
+    try { var c = await ALF.client(); var r = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href } }); if (r.error) throw r.error; }
+    catch (err) { say($('aMsg'), t('noGoogle'), 'err'); }
+  };
+}
+async function nonce(){ var a = new Uint8Array(16); crypto.getRandomValues(a); var raw = Array.from(a, function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+  var h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)); return { raw: raw, hashed: Array.from(new Uint8Array(h), function(b){ return b.toString(16).padStart(2,'0'); }).join('') }; }
+function loadScript(src){ return new Promise(function(ok,no){ var s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+var gNonce = null;
+async function mountGoogle(redraw){
+  if (PREVIEW || location.origin !== ALF.config.origin) { fallbackG(); return; }
+  try {
+    if (!(window.google && google.accounts && google.accounts.id)) await loadScript('https://accounts.google.com/gsi/client');
+    if (!gNonce || !redraw) {
+      gNonce = await nonce();
+      google.accounts.id.initialize({ client_id: ALF.config.gcid, nonce: gNonce.hashed, ux_mode: 'popup', itp_support: true, context: 'signin',
+        callback: async function(resp){
+          say($('aMsg'), t('busy'));
+          try { ALF.setRemember($('aRem').checked); var c = await ALF.client(); var r = await c.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: gNonce.raw }); if (r.error) throw r.error; say($('aMsg'), ''); done(); }
+          catch (err) { say($('aMsg'), errText(err), 'err'); gNonce = null; mountGoogle(); }
+        } });
+    }
+    var slot = $('gSlot'); slot.innerHTML = '';
+    google.accounts.id.renderButton(slot, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: Math.min(380, Math.max(240, slot.offsetWidth || 340)), locale: lang });
+  } catch (e) { fallbackG(); }
+}
+
+/* ---------- account ---------- */
+var SYNC = {};
+function provider(){ var p = (U.app_metadata && U.app_metadata.providers) || [U.app_metadata && U.app_metadata.provider || 'email']; return p; }
+function drawAccount(){
+  var n = ALF.name(U);
+  $('mono').textContent = initials(n);
+  $('hHello').textContent = t('hello', { n: n.split(' ')[0] || n });
+  $('hEmail').textContent = U.email || '';
+  var prov = provider(), isG = prov.indexOf('google') > -1, hasPw = prov.indexOf('email') > -1;
+  $('hProv').innerHTML = (isG ? GOOGLE_G.replace('<svg', '<svg width="14" height="14"') : '') + '<span>' + esc(t('signedWith', { p: isG ? 'Google' : t('emailWord') })) + '</span>';
+  $('hSince').textContent = t('since', { d: fmtDate(U.created_at) });
+  if (document.activeElement !== $('pName')) $('pName').value = n;
+  $('pwBox').hidden = !hasPw; $('gNote').hidden = hasPw;
+  $('syncSw').setAttribute('aria-checked', String(ALF.syncOn()));
+  $('siteList').innerHTML = I.sites.map(function(s){
+    var at = SYNC[s.id];
+    return '<li><span class="glyph">' + glyph(s.id) + '</span><span class="tx"><b>' + esc(li(s.t)) + '</b><small><i class="dot' + (at ? ' on' : '') + '"></i>' + esc(at ? t('synced', { t: ago(at) }) : t('notYet')) + '</small></span>'
+      + '<a class="open" href="' + ALF.config.origin + s.path + '">' + esc(t('open')) + ARROW + '<span class="sr"> ' + esc(li(s.t)) + '</span></a></li>';
+  }).join('');
+  var d = ACC && ACC.delete_at;
+  $('delBanner').hidden = !d;
+  if (d) $('delText').textContent = t('delSched', { d: fmtDate(d) });
+  $('delBtn').hidden = !!d;
+}
+async function loadAccount(){
+  if (PREVIEW) return;
+  try {
+    var r1 = await C.from('alf_sync').select('site,updated_at');
+    (r1.data || []).forEach(function(x){ SYNC[x.site] = x.updated_at; });
+    var r2 = await C.from('fastaqim_state').select('updated_at').maybeSingle();
+    if (r2.data && r2.data.updated_at) SYNC.fastaqim = r2.data.updated_at;
+    var r3 = await C.from('alf_account').select('delete_at,created_at').maybeSingle();
+    ACC = r3.data || null;
+  } catch (e) {}
+  drawAccount();
+}
+$('nameForm').onsubmit = async function(e){
+  e.preventDefault(); var v = $('pName').value.trim().slice(0, 60), m = $('nameMsg');
+  if (!v) { $('pName').focus(); return; }
+  if (PREVIEW) { say(m, t('saved'), 'good'); return; }
+  say(m, t('busy'));
+  try { var r = await C.auth.updateUser({ data: { display_name: v } }); if (r.error) throw r.error; U = r.data.user; drawAccount(); say(m, t('saved'), 'good'); }
+  catch (err) { say(m, errText(err), 'err'); }
+};
+$('pwForm').onsubmit = async function(e){
+  e.preventDefault(); var v = $('pNew').value, m = $('pwMsg');
+  if (v.length < 8) { say(m, t('errShort'), 'err'); $('pNew').focus(); return; }
+  if (PREVIEW) { say(m, t('pwUpdated'), 'good'); return; }
+  say(m, t('busy'));
+  try { var r = await C.auth.updateUser({ password: v }); if (r.error) throw r.error; $('pNew').value = ''; say(m, t('pwUpdated'), 'good'); }
+  catch (err) { say(m, errText(err), 'err'); }
+};
+$('syncSw').onclick = function(){ var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', String(on)); try { localStorage.setItem('alfirdows.sync', on ? '1' : '0'); } catch(e){} };
+$('outBtn').onclick = async function(){ if (PREVIEW) return; await ALF.signOut(); U = null; boot(); };
+$('outAllBtn').onclick = async function(){ if (PREVIEW) return; await ALF.signOut(true); U = null; boot(); };
+$('dlBtn').onclick = async function(){
+  var out = { exported_at: new Date().toISOString(), account: U && { id: U.id, email: U.email, created_at: U.created_at, profile: U.user_metadata, providers: provider() } };
+  if (!PREVIEW) {
+    try { out.alfirdows_sync = (await C.from('alf_sync').select('site,data,updated_at')).data || []; } catch(e){}
+    try { out.alfirdows_account = (await C.from('alf_account').select('delete_at,created_at').maybeSingle()).data; } catch(e){}
+    try { out.fastaqim = (await C.from('fastaqim_state').select('state,updated_at').maybeSingle()).data; } catch(e){}
+  }
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+  a.download = 'alfirdows-my-data.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+};
+$('delBtn').onclick = function(){ $('delConfirm').hidden = false; $('delYes').focus(); };
+$('delNo').onclick = function(){ $('delConfirm').hidden = true; $('delBtn').focus(); };
+$('delYes').onclick = async function(){
+  var when = new Date(Date.now() + 30 * 864e5).toISOString();
+  if (!PREVIEW) { var r = await C.from('alf_account').upsert({ user_id: U.id, delete_at: when }, { onConflict: 'user_id' }); if (r.error) { $('delConfirm').querySelector('p').textContent = errText(r.error); return; } }
+  ACC = Object.assign({}, ACC, { delete_at: when }); $('delConfirm').hidden = true; drawAccount(); window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+$('keepBtn').onclick = async function(){
+  if (!PREVIEW) { var r = await C.from('alf_account').update({ delete_at: null }).eq('user_id', U.id); if (r.error) return; }
+  ACC = Object.assign({}, ACC, { delete_at: null }); drawAccount();
+};
+
+/* ---------- new password (from the reset email) ---------- */
+document.addEventListener('alf:recovery', function(){ show('vReset'); $('rPw').focus(); });
+$('rForm').onsubmit = async function(e){
+  e.preventDefault(); var v = $('rPw').value, m = $('rMsg');
+  if (v.length < 8) { say(m, t('errShort'), 'err'); return; }
+  if (PREVIEW) { say(m, t('pwUpdated'), 'good'); return; }
+  busy($('rGo'), true);
+  try { var r = await C.auth.updateUser({ password: v }); if (r.error) throw r.error; say(m, t('pwUpdated'), 'good'); setTimeout(boot, 900); }
+  catch (err) { say(m, errText(err), 'err'); }
+  finally { busy($('rGo'), false); }
+};
+
+/* ---------- start ---------- */
+async function boot(){
+  if (PREVIEW) {
+    if (PREVIEW === 'account' || PREVIEW === 'deleting') {
+      U = { id: 'preview', email: 'abdullah.karim@example.com', created_at: '2026-03-14T10:00:00Z', user_metadata: { display_name: 'Abdullah Karim' }, app_metadata: { providers: ['google'] } };
+      var now = Date.now(); SYNC = { fastaqim: new Date(now - 4 * 60e3).toISOString(), itqaan: new Date(now - 26 * 3600e3).toISOString(), '99-names-of-allah': new Date(now - 6 * 864e5).toISOString() };
+      if (PREVIEW === 'deleting') ACC = { delete_at: new Date(now + 30 * 864e5).toISOString() };
+      drawAccount(); show('vAcct');
+    } else if (PREVIEW === 'reset') show('vReset');
+    else { drawMode(); fallbackG(); show('vAuth'); }
+    return;
+  }
+  show('vLoad');
+  try { C = await ALF.client(); U = await ALF.ready(); } catch (e) { U = null; }
+  if (/type=recovery/.test(location.hash)) return; /* the recovery event opens the new-password view */
+  if (U) { if (NEXT) { location.replace(NEXT); return; } drawAccount(); show('vAcct'); loadAccount(); }
+  else { drawMode(); show('vAuth'); mountGoogle(); }
+}
+ALF.on(function(u){ if (PREVIEW) return; var was = U && U.id; U = u; if ((u && u.id) !== was) { if (u && NEXT) location.replace(NEXT); else if (u) { drawAccount(); show('vAcct'); loadAccount(); } else { show('vAuth'); mountGoogle(); } } });
+$('yr').textContent = new Date().getFullYear();
+applyLang();
+boot();
+})();
+</script>
+</body>
+</html>
