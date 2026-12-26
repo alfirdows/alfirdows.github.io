@@ -1,45 +1,47 @@
-/* Alfirdows link: a quiet "Alfirdows" line at the very bottom of every Alfirdows website.
+/* Alfirdows link, on every Alfirdows website.
  * Add this one line before </body> on any site:
  *   <script src="https://alfirdows.github.io/bar.js" defer></script>
- * It also adds "Alfirdows" inside the site's own menu where it has one.
+ * It adds, all linking to the main site:
+ *   1. a small "by Alfirdows" beside or under the site's own name, seen without scrolling and taking no extra space
+ *   2. "Made by Alfirdows" in the site's own menu, where it has one
+ *   3. a quiet "Made by Alfirdows" line at the very bottom, never covered by a fixed tab bar
  * Changing this file updates every site at once.
- * It leaves room for a site's fixed bottom tab bar so the line is never covered.
  */
 (function () {
   if (window.__alfBar) return;
   window.__alfBar = 1;
+  var HOME = "https://alfirdows.github.io/";
   var SUN = '<svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="alfg" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#F6E6B0"/><stop offset=".55" stop-color="#D9B65E"/><stop offset="1" stop-color="#A8822E"/></radialGradient></defs><circle cx="32" cy="34" r="17" fill="url(#alfg)"/><path d="M10 48h44" stroke="#1B4D3A" stroke-width="5" stroke-linecap="round"/></svg>';
-  function skip(el, host) {
-    for (var e = el; e && e !== document.body; e = e.parentElement) {
-      if (e === host) return true;
-      var p = getComputedStyle(e).position; if (p === "fixed" || p === "sticky") return true;
-    }
-    return false;
-  }
-  /* height of a site's fixed bottom tab bar, if any */
-  function bottomBarHeight(host) {
-    var h = 0, vh = innerHeight, vw = innerWidth, all = document.body.getElementsByTagName("*");
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i]; if (el === host) continue;
-      var cs = getComputedStyle(el); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) continue;
-      var r = el.getBoundingClientRect();
-      if (r.height > 0 && r.height < vh * 0.35 && r.width > vw * 0.5 && r.bottom >= vh - 40 && r.top > vh * 0.5) h = Math.max(h, vh - r.top);
+  var MARK = '<svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><circle cx="32" cy="34" r="17" fill="#D9B65E"/><path d="M10 48h44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>';
+  function arabic() { return document.documentElement.lang.slice(0, 2) === "ar"; }
+  function by() { return arabic() ? "إعداد <b>Alfirdows</b>" : "by <b>Alfirdows</b>"; }
+  function made() { return arabic() ? "إعداد Alfirdows" : "Made by Alfirdows"; }
+
+  /* Height of the site's fixed bottom tab bar, if any: look at what is painted along the bottom edge */
+  function bottomBarHeight() {
+    var vh = innerHeight, h = 0, els = document.elementsFromPoint(innerWidth / 2, vh - 14);
+    for (var i = 0; i < els.length; i++) {
+      for (var e = els[i]; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+        if (getComputedStyle(e).position !== "fixed") continue;
+        var r = e.getBoundingClientRect();
+        if (r.height < vh * 0.35 && r.width > innerWidth * 0.5) h = Math.max(h, vh - r.top);
+        break;
+      }
     }
     return h;
   }
-  /* bottom of the last thing a visitor can actually see (ignores empty padding) */
-  function contentBottom(host) {
-    var m = 0, all = document.body.getElementsByTagName("*");
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (el === host || el.tagName === "SCRIPT" || el.tagName === "STYLE") continue;
-      var r = el.getBoundingClientRect(); if (r.height === 0 || r.width === 0) continue;
-      var cs = getComputedStyle(el);
-      if (cs.visibility === "hidden" || cs.display === "none") continue;
-      var b = r.bottom - (parseFloat(cs.paddingBottom) || 0) - (parseFloat(cs.borderBottomWidth) || 0);
-      if (b > m && !skip(el, host)) m = b;
+  /* Bottom of the last thing a visitor can see, ignoring empty padding. Works from the end of the page and
+     skips everything that ends higher up, so it stays quick on very long pages. */
+  function lowest(el, host, m) {
+    for (var c = el.lastElementChild; c; c = c.previousElementSibling) {
+      if (c === host || c.tagName === "SCRIPT" || c.tagName === "STYLE") continue;
+      var r = c.getBoundingClientRect(); if (r.height && r.bottom <= m) continue;
+      var cs = getComputedStyle(c);
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.position === "fixed" || cs.position === "sticky") continue;
+      if (r.height && r.width) m = Math.max(m, r.bottom - (parseFloat(cs.paddingBottom) || 0) - (parseFloat(cs.borderBottomWidth) || 0));
+      m = lowest(c, host, m);
     }
-    return m + scrollY;
+    return m;
   }
   function build() {
     if (document.getElementById("alfirdows-bar")) return;
@@ -49,29 +51,66 @@
     root.innerHTML =
       '<style>:host{all:initial;display:block}' +
       '.b{display:flex;justify-content:center;padding:22px 16px 26px;font:600 13px/1 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}' +
-      'a{display:inline-flex;align-items:center;gap:7px;color:#0F2A20;text-decoration:none;padding:8px 12px;border-radius:999px;opacity:.72;transition:opacity .2s,background .2s}' +
+      'a{display:inline-flex;align-items:center;gap:7px;color:#0F2A20;text-decoration:none;padding:8px 12px;border-radius:999px;opacity:.8;transition:opacity .2s,background .2s}' +
       'a:hover{opacity:1;background:rgba(15,42,32,.05)}a:focus-visible{outline:2px solid #8C6B1F;outline-offset:2px;opacity:1}' +
-      '.n{font-weight:800;letter-spacing:-.01em;font-size:13.5px}@media print{.b{display:none}}</style>' +
-      '<div class="b"><a href="https://alfirdows.github.io/">' + SUN + '<span class="n">Alfirdows</span></a></div>';
+      '.n{font-weight:700;letter-spacing:-.01em;font-size:13.5px}@media print{.b{display:none}}</style>' +
+      '<div class="b"><a href="' + HOME + '">' + SUN + '<span class="n"></span></a></div>';
     document.body.appendChild(host);
-    var busy = false;
+    var name = root.querySelector(".n"), timer = 0, pull = 0, pad = 0, bar = 0;
+    /* Only changes the page when a number really changed, and never clears it first: clearing made the page jump while scrolling */
     function fit() {
-      busy = false;
-      host.style.marginTop = "0"; host.style.paddingBottom = "0";
-      var top = host.getBoundingClientRect().top + scrollY, gap = top - contentBottom(host);
-      if (gap > 16) host.style.marginTop = -(gap - 8) + "px"; /* sit right after the last card */
-      var h = bottomBarHeight(host); host.style.paddingBottom = h ? (h + 4) + "px" : "0";
+      timer = 0;
+      if (name.textContent !== made()) name.textContent = made();
+      var top = host.getBoundingClientRect().top + pull, gap = top - lowest(document.body, host, -1e9);
+      var p = gap > 16 ? Math.round(gap - 8) : 0; /* sit right after the last card */
+      bar = Math.max(bar, bottomBarHeight()); /* a tab bar that is hidden for a moment still needs its room */
+      /* room the site left for its own bar is kept too, so the line can never end up behind it */
+      var q = Math.max(bar ? Math.round(bar + 4) : 0, Math.min(p, 120));
+      if (Math.abs(p - pull) > 1) { pull = p; host.style.marginTop = -p + "px"; }
+      if (Math.abs(q - pad) > 1) { pad = q; host.style.paddingBottom = q + "px"; }
     }
-    function later() { if (!busy) { busy = true; setTimeout(fit, 250); } }
+    function later() { if (!timer) timer = setTimeout(fit, 250); }
     fit(); setTimeout(fit, 1500);
-    addEventListener("resize", later); addEventListener("hashchange", later); addEventListener("popstate", later);
-    document.addEventListener("click", function () { setTimeout(later, 50); }, true);
+    addEventListener("resize", function () { bar = 0; later(); }); addEventListener("hashchange", later); addEventListener("popstate", later);
+    document.addEventListener("click", later, true);
     if (window.ResizeObserver) new ResizeObserver(later).observe(document.body);
   }
 
-  /* Also add "Alfirdows" inside a site's own menu, where it has one */
-  var HOME = "https://alfirdows.github.io/";
-  var MARK = '<svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><circle cx="32" cy="34" r="17" fill="#D9B65E"/><path d="M10 48h44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>';
+  /* "by Alfirdows" with the site's own name. Each row: where the name is, and how the words sit with it. */
+  var HEADS = [
+    ["#s-home .fh .wm", "under"],            /* Fastaqim */
+    ["#tab", "side"],                        /* Fastaqim on a computer: under the name in the side menu */
+    ["header.top .hdr2 > .brand", "grid"],  /* The 99 Names of Allah, Tuhfat al-Atfal */
+    ["header .logo [data-t=brand]", "inside"], /* Itqaan: its name is already a link */
+    ["header.top > .brand", "after"]         /* JustVocal */
+  ];
+  var css = ".alf-by{font:500 12px/1.2 Manrope,Inter,system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:inherit;opacity:.72;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}" +
+    ".alf-by b{font-weight:700}.alf-by:hover{opacity:1}a.alf-by:focus-visible{outline:2px solid #8C6B1F;outline-offset:3px;border-radius:4px;opacity:1}" +
+    ".alf-after{padding:8px 2px;margin-inline:6px auto}.alf-grid{grid-column:1;grid-row:1;justify-self:start;margin-inline-start:44px;padding:8px 2px}@media(max-width:760px){body:not(.athome) .alf-grid{display:none}}.alf-inside{margin-inline-start:6px}" +
+    ".alf-col{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.1}.alf-under{font-size:11.5px!important;padding:2px 0 4px}" +
+    ".alf-side{display:none}@media(min-width:1100px){.alf-side{display:block;position:absolute;top:56px;inset-inline-start:60px}}" +
+    "@media print{.alf-by{display:none}}";
+  function goHome(e) { e.preventDefault(); e.stopPropagation(); location.href = HOME; }
+  function addToHeader() {
+    HEADS.forEach(function (h) {
+      var el = document.querySelector(h[0]); if (!el) return;
+      var scope = h[1] === "under" || h[1] === "side" ? el : el.parentNode, tag = scope.querySelector(".alf-by");
+      if (!tag) {
+        tag = document.createElement(h[1] === "inside" || h[1] === "side" ? "span" : "a");
+        tag.className = "alf-by alf-" + h[1];
+        if (tag.tagName === "SPAN") tag.addEventListener("click", goHome); else tag.href = HOME;
+        if (h[1] === "under") {
+          var text = el.lastChild; if (!text || text.nodeType !== 3) return;
+          var col = document.createElement("span"); col.className = "alf-col";
+          el.insertBefore(col, text); col.appendChild(document.createElement("span")).appendChild(text); col.appendChild(tag);
+        } else if (h[1] === "side") el.appendChild(tag);
+        else el.parentNode.insertBefore(tag, el.nextSibling);
+      }
+      if (tag.innerHTML !== by()) tag.innerHTML = by();
+    });
+  }
+
+  /* "Made by Alfirdows" inside a site's own menu, where it has one */
   function addToMenus() {
     /* shared header menu (The 99 Names of Allah, Tuhfat al-Atfal) */
     var panels = document.querySelectorAll(".hdpanel");
@@ -79,23 +118,27 @@
       var pn = panels[i]; if (pn.querySelector(".alf-menu")) continue;
       var items = pn.querySelectorAll(".hdi"); if (!items.length) continue;
       var a = document.createElement("a"); a.className = "hdi alf-menu"; a.href = HOME;
-      a.innerHTML = MARK + "<span>Alfirdows</span>";
+      a.innerHTML = MARK + "<span>" + made() + "</span>";
       var lastItem = items[items.length - 1]; lastItem.parentNode.insertBefore(a, lastItem.nextSibling);
     }
     /* Fastaqim's More page */
     var more = document.getElementById("s-more");
     if (more && !more.querySelector(".alf-menu")) {
       var g = document.createElement("div"); g.className = "gl alf-menu";
-      g.innerHTML = '<button type="button"><span class="ic c-g">' + MARK + '</span><span>Alfirdows</span><em>alfirdows.github.io</em><i class="ph ph-caret-right cv flip"></i></button>';
+      g.innerHTML = '<button type="button"><span class="ic c-g">' + MARK + '</span><span style="white-space:nowrap">' + made() + '</span><em>alfirdows.github.io</em><i class="ph ph-caret-right cv flip"></i></button>';
       g.firstChild.addEventListener("click", function () { location.href = HOME; });
-      var groups = more.querySelectorAll(".gl"); var after = groups.length ? groups[groups.length - 1] : null;
+      var groups = more.querySelectorAll(".gl"); var after = groups[0]; /* near the top, so nobody has to scroll for it */
       if (after) after.parentNode.insertBefore(g, after.nextSibling); else more.appendChild(g);
     }
   }
+  function refresh() { addToHeader(); addToMenus(); }
   function watchMenus() {
-    addToMenus();
-    if (window.MutationObserver) { var t = 0; new MutationObserver(function () { if (!t) t = setTimeout(function () { t = 0; addToMenus(); }, 60); }).observe(document.body, { childList: true, subtree: true }); }
+    refresh();
+    if (window.MutationObserver) { var t = 0; new MutationObserver(function () { addToHeader(); if (!t) t = setTimeout(function () { t = 0; addToMenus(); }, 60); }).observe(document.body, { childList: true, subtree: true }); }
   }
-  function start() { build(); watchMenus(); }
+  function start() {
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    build(); watchMenus();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

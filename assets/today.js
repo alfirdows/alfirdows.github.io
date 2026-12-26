@@ -28,9 +28,10 @@
   function dayNo() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   function ddmmyyyy() { var d = new Date(); return [("0" + d.getDate()).slice(-2), ("0" + (d.getMonth() + 1)).slice(-2), d.getFullYear()].join("-"); }
   function num(s) { try { return new Intl.NumberFormat(loc()).format(s); } catch (e) { return s; } }
-  function hm(s) { /* "05:07" -> local digits */
-    var p = s.split(":"); if (lang === "en") return s;
-    try { var f = new Intl.NumberFormat(loc(), { minimumIntegerDigits: 2, useGrouping: false }); return f.format(+p[0]) + ":" + f.format(+p[1]); } catch (e) { return s; }
+  function hm(s) { /* "18:13" -> "6:13 PM", in the visitor's language: always 12-hour time */
+    var p = s.split(":"), h = +p[0], m = +p[1];
+    try { return new Intl.DateTimeFormat(loc(), { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" }).format(new Date(Date.UTC(2000, 0, 1, h, m))).replace(/\s/g, "\u00a0"); }
+    catch (e) { return (h % 12 || 12) + ":" + p[1] + "\u00a0" + (h < 12 ? "AM" : "PM"); }
   }
   function save() { try { place ? localStorage.setItem(KEY, JSON.stringify(place)) : localStorage.removeItem(KEY); } catch (e) {} }
 
@@ -95,7 +96,7 @@
     $("#tdSchool").value = String(place.school || 0);
     setState("times");
     var pb = $("#tdSalahBtn"); pb.classList.add("has");
-    $("#tdPill").innerHTML = "<b>" + esc(T.p[next]) + " " + esc(hm(list[next])) + "</b> <i>" + esc(T.inT.replace("{t}", dur)) + "</i>";
+    $("#tdPill").innerHTML = "<b>" + esc(T.p[next]) + " <bdi>" + esc(hm(list[next])) + "</bdi></b> <i>" + esc(T.inT.replace("{t}", dur)) + "</i>";
     clearInterval(timer); timer = setInterval(function () { if (data) showTimes(); }, 30000);
   }
   function setupSalah() {
