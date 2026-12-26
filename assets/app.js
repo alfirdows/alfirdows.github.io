@@ -6,7 +6,8 @@
   var IDEAS_URL = "https://xnxqibdjjrgjqpszvdbe.supabase.co/rest/v1/alf_ideas";
   var IDEAS_KEY = "sb_publishable_FEdG6lWjiGjEhwXEpUw77Q_YxFohEId"; /* public key: it can only add ideas, never read them */
   var CACHE = "alfirdows-sites-v3";
-  var FALLBACK = Object.keys(SITES).map(function (k) { return { name: k }; });
+  var ORDER = window.ALF_ORDER;
+  var FALLBACK = ORDER.slice().map(function (k) { return { name: k }; });
 
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -26,7 +27,7 @@
   function info(r) {
     var key = r.name.toLowerCase(), s = SITES[key] || {}, t = T[lang];
     var tx = t.s[key] || T.en.s[key] || [t.newSite, r.description || ""];
-    return { key: key, title: s.title || pretty(r.name), ar: s.ar || "", meaning: s.meaning || "", kicker: tx[0], desc: tx[1], url: siteUrl(r), icon: s.icon || window.ALF_DEFAULT_ICON };
+    return { key: key, title: s.title || pretty(r.name), short: s.short || s.title || pretty(r.name), ar: s.ar || "", meaning: s.meaning || "", kicker: tx[0], desc: tx[1], url: siteUrl(r), icon: s.icon || window.ALF_DEFAULT_ICON };
   }
 
   function render() {
@@ -39,8 +40,7 @@
 
     var list = repos.map(info);
     $("#count").textContent = t.count.replace("{n}", list.length);
-    $("#tabs").innerHTML = '<a class="tab" href="./" aria-current="page">' + esc(t.home) + "</a>" +
-      list.map(function (s) { return '<a class="tab" href="' + esc(s.url) + '">' + esc(s.title) + "</a>"; }).join("");
+    $("#tabs").innerHTML = list.map(function (s) { return '<a class="tab" href="' + esc(s.url) + '" aria-label="' + esc(s.title) + '"><span class="ti">' + icon(s.icon) + "</span><span dir=\"auto\">" + esc(s.short) + "</span></a>"; }).join("");
     $("#footNav").innerHTML = list.map(function (s) { return '<a href="' + esc(s.url) + '">' + esc(s.title) + "</a>"; }).join("");
     $("#sites").innerHTML = list.map(function (s, i) {
       return '<a class="card" style="--i:' + i + '" href="' + esc(s.url) + '">' +
@@ -58,10 +58,11 @@
     if (sel.selectedIndex < 0) sel.selectedIndex = 0;
   }
 
+  function rank(r) { var i = ORDER.indexOf(r.name.toLowerCase()); return i < 0 ? ORDER.length : i; }
   function useList(all) {
     var s = all.filter(function (r) {
       return r.has_pages && !r.archived && !r.fork && !r.private && r.name.toLowerCase() !== HUB && (r.topics || []).indexOf("alfirdows-hidden") < 0;
-    }).sort(function (a, b) { return (b.created_at || "").localeCompare(a.created_at || ""); }); /* newest first */
+    }).sort(function (a, b) { return rank(a) - rank(b) || (b.created_at || "").localeCompare(a.created_at || ""); }); /* our order (sites.js), then newest first */
     if (!s.length) return false;
     repos = s; render(); return true;
   }
