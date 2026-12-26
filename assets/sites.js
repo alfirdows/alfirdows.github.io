@@ -6,7 +6,8 @@
  *
  * Renamed a repository? Change its key below to the new name and add the
  * old name to ALF_MOVED, so old links keep working (see 404.html).
- * Hide a repository from the home page: add the GitHub topic "alfirdows-hidden".
+ * Hide a repository from the home page: add its name to ALF_HIDDEN below,
+ * or add the GitHub topic "alfirdows-hidden" to it.
  */
 window.ALF_OWNER = "alfirdows";
 
@@ -16,8 +17,11 @@ window.ALF_MOVED = {
   // "fastaqim": "new-name",
 };
 
+/* Never shown on the home page: the owner keeps these private. */
+window.ALF_HIDDEN = ["justvocal"];
+
 /* The order on the home page. A brand-new website that is not listed here comes after these, newest first. */
-window.ALF_ORDER = ["99-names-of-allah", "fastaqim", "tuhfa", "itqaan", "justvocal"];
+window.ALF_ORDER = ["99-names-of-allah", "fastaqim", "tuhfa", "itqaan"];
 
 /* short: the small label under the icon at the top of the home page. */
 window.ALF_SITES = {
@@ -40,11 +44,6 @@ window.ALF_SITES = {
     title: "Tuhfat al-Atfal", short: "Tuhfa", ar: "تحفة الأطفال", meaning: "A gift for children",
     /* A wrapped gift. */
     icon: '<rect x="9" y="21" width="30" height="18" rx="3"/><rect x="7" y="15" width="34" height="7" rx="2"/><path d="M24 15v24"/><path d="M24 15c-3-6-10-7-10-2 0 3 6 2 10 2zM24 15c3-6 10-7 10-2 0 3-6 2-10 2z"/>'
-  },
-  "justvocal": {
-    title: "JustVocal", short: "JustVocal", meaning: "Only the voice",
-    /* A voice wave: five rounded bars. */
-    icon: '<path d="M8 21v6M16 15v18M24 9v30M32 15v18M40 21v6"/>'
   }
 };
 
