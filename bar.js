@@ -5,7 +5,8 @@
  *   1. a small "by Alfirdows" beside or under the site's own name, seen without scrolling and taking no extra space
  *   2. "Made by Alfirdows" in the site's own menu, where it has one
  *   3. a quiet "Made by Alfirdows" line at the very bottom, never covered by a fixed tab bar
- *   4. shake to report and "Report a problem" (report.js), on sites that do not have their own
+ *   4. the Alfirdows account button and progress saving, on sites listed in ACCOUNTS
+ *   5. shake to report and "Report a problem" (report.js), on sites that do not have their own
  * Changing this file updates every site at once.
  */
 (function () {
@@ -135,6 +136,27 @@
       if (after) after.parentNode.insertBefore(g, after.nextSibling); else more.appendChild(g);
     }
   }
+  /* The Alfirdows account: a small button in the header, and the site's progress follows the person.
+     The 99 Names of Allah and Tuhfat al-Atfal connect it in their own account.js; Fastaqim signs in to the same account itself. */
+  var ACCOUNTS = [
+    { path: /^\/itqaan\//i, id: "itqaan", before: "header .bar #langSeg",
+      keys: function (k) { return k.indexOf("itqan:") === 0 && !/^itqan:(lang|zoom|snd)$/.test(k); },
+      empty: function (c) {
+        try { return !(JSON.parse(c["itqan:stats"] || "{}").answered) && !/[^\[\]{}]/.test((c["itqan:done"] || "") + (c["itqan:mistakes"] || "")); }
+        catch (e) { return false; }
+      } }
+  ];
+  function addAccount() {
+    var site = ACCOUNTS.filter(function (a) { return a.path.test(location.pathname); })[0];
+    var spot = site && document.querySelector(site.before); if (!spot) return;
+    var s = document.createElement("script"); s.src = HOME + "account/alfirdows-account.js";
+    s.onload = function () {
+      var b = document.createElement("alf-account"); b.setAttribute("compact", "");
+      spot.parentNode.insertBefore(b, spot);
+      ALF.track(site);
+    };
+    document.head.appendChild(s);
+  }
   function refresh() { addToHeader(); addToMenus(); }
   function watchMenus() {
     refresh();
@@ -143,6 +165,7 @@
   function start() {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     build(); watchMenus();
+    addAccount();
     /* Fastaqim and The 99 Names of Allah have their own report form and shake */
     if (!/^\/(fastaqim|99-names-of-allah)\//i.test(location.pathname)) {
       var s = document.createElement("script"); s.src = HOME + "report.js"; document.head.appendChild(s);

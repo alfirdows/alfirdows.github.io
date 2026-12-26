@@ -37,6 +37,7 @@ html[lang=bn] body,html[lang=bn] body *{font-family:Manrope,"Hind Siliguri",sans
 .ti{display:grid;place-items:center;color:var(--acc);flex:none}
 .ti svg{width:22px;height:22px}
 .lang{position:relative;flex:none}
+alf-account{flex:none;margin-inline-end:-10px}
 #alf-flag+.lang{margin-inline-start:-12px}
 .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:border-color .2s}
 .lang summary:hover{border-color:#C9D4CE}
@@ -153,7 +154,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);fo
   .top{top:-56px}
   .bar{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:8px 12px}
   .bar>.logo,.bar>.lang{height:38px;align-items:center}.lang summary{height:38px}
-  .logo{order:1}.lang,#alf-flag{order:2}.lang{margin-inline-start:auto}#alf-flag+.lang{margin-inline-start:-8px}
+  .logo{order:1}.lang,#alf-flag,alf-account{order:2}alf-account{margin-inline:auto -4px}alf-account~.lang{margin-inline-start:0!important}#langCur{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lang summary{width:38px;padding:0;justify-content:center}.bar{column-gap:8px}.lang{margin-inline-start:auto}#alf-flag+.lang{margin-inline-start:-8px}
   .tabs{order:3;flex-basis:100%;justify-content:flex-start;margin:0 -10px;gap:0;-webkit-mask-image:none;mask-image:none}
   .tab{flex:1 0 68px;flex-direction:column;gap:5px;padding:2px 0;font-size:11.5px;line-height:1.3;font-weight:700;color:var(--ink)}
   .tab:hover{background:none}
