@@ -173,7 +173,7 @@
   }, 5000);
 
   /* A flag button beside the site's own header buttons */
-  var SPOTS = [["header.top .hdr2 .hctl", "in"], ["header.top > #openSettings", "before"], ["#top #langBox", "before"]]; /* Tuhfa, JustVocal, main site */
+  var SPOTS = [["header.top .hdr2 .hctl", "in"], ["header.top > #openSettings", "before"], ["#top #langBox", "before"]]; /* Tuhfa, main site */
   function flag() {
     if (document.getElementById("alf-flag")) { var o = document.getElementById("alf-flag"); if (o.title !== w(0)) { o.title = w(0); o.setAttribute("aria-label", w(0)); } return; }
     for (var i = 0; i < SPOTS.length; i++) {

@@ -86,7 +86,7 @@
     ["#tab", "side"],                        /* Fastaqim on a computer: under the name in the side menu */
     ["header.top .hdr2 > .brand", "grid"],  /* The 99 Names of Allah, Tuhfat al-Atfal */
     ["header .logo [data-t=brand]", "inside"], /* Itqaan: its name is already a link */
-    ["header.top > .brand", "after"]         /* JustVocal */
+    ["header.top > .brand", "after"]
   ];
   var css = ".alf-by{font:500 12px/1.2 Manrope,Inter,system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:inherit;opacity:.72;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}" +
     ".alf-by b{font-weight:700}.alf-by:hover{opacity:1}a.alf-by:focus-visible{outline:2px solid #8C6B1F;outline-offset:3px;border-radius:4px;opacity:1}" +

@@ -5,7 +5,7 @@
   var T = window.ALF_T, LANGS = window.ALF_LANGS, RTL = window.ALF_RTL, SITES = window.ALF_SITES;
   var IDEAS_URL = "https://xnxqibdjjrgjqpszvdbe.supabase.co/rest/v1/alf_ideas";
   var IDEAS_KEY = "sb_publishable_FEdG6lWjiGjEhwXEpUw77Q_YxFohEId"; /* public key: it can only add ideas, never read them */
-  var CACHE = "alfirdows-sites-v3";
+  var CACHE = "alfirdows-sites-v4";
   var ORDER = window.ALF_ORDER;
   var FALLBACK = ORDER.slice().map(function (k) { return { name: k }; });
 
@@ -61,7 +61,7 @@
   function rank(r) { var i = ORDER.indexOf(r.name.toLowerCase()); return i < 0 ? ORDER.length : i; }
   function useList(all) {
     var s = all.filter(function (r) {
-      return r.has_pages && !r.archived && !r.fork && !r.private && r.name.toLowerCase() !== HUB && (r.topics || []).indexOf("alfirdows-hidden") < 0;
+      return r.has_pages && !r.archived && !r.fork && !r.private && r.name.toLowerCase() !== HUB && (r.topics || []).indexOf("alfirdows-hidden") < 0 && (window.ALF_HIDDEN || []).indexOf(r.name.toLowerCase()) < 0;
     }).sort(function (a, b) { return rank(a) - rank(b) || (b.created_at || "").localeCompare(a.created_at || ""); }); /* our order (sites.js), then newest first */
     if (!s.length) return false;
     repos = s; render(); return true;
