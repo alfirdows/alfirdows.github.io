@@ -146,6 +146,7 @@ html[lang=ar] .hello h1,html[lang=fa] .hello h1,html[lang=ur] .hello h1,html[lan
 .chip svg{width:14px;height:14px}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid #EADCB5;background:#FBF5E6;border-radius:var(--r);padding:14px 18px;margin:0 0 24px;font-size:15px}
 .banner[hidden]{display:none}
+#delFq{display:block;margin-top:6px;font-size:14px}#delFq[hidden]{display:none}
 .sec{border:1px solid var(--line);border-radius:20px;background:#fff;margin-bottom:18px;overflow:hidden}
 .sec>header{padding:22px 26px 0}
 .sec h2{font-size:18px;letter-spacing:-.01em;margin:0;font-weight:800}
@@ -327,7 +328,7 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
 
-    <div class="banner" id="delBanner" hidden><span id="delText"></span><button type="button" class="btn2 ghost" id="keepBtn" data-t="keep">Keep my account</button></div>
+    <div class="banner" id="delBanner" hidden><span><span id="delText"></span><small id="delFq" hidden><span data-t="delFq"></span> <a class="link" href="https://alfirdows.github.io/fastaqim/">Fastaqim</a></small></span><button type="button" class="btn2 ghost" id="keepBtn" data-t="keep">Keep my account</button></div>
 
     <section class="sec" aria-labelledby="sSites">
       <header><h2 id="sSites" data-t="yourSites">Your sites</h2><p data-t="sitesNote">You are signed in on all of them.</p></header>
@@ -398,8 +399,8 @@ footer a:hover{color:var(--ink)}
 <footer><div class="in"><span>© <span id="yr">2026</span> Alfirdows</span><span data-t="footer">Free · No ads · Private by design</span></div></footer>
 
 <script src="../assets/sites.js?v=20261227"></script>
-<script src="i18n.js?v=1"></script>
-<script src="alfirdows-account.js"></script>
+<script src="i18n.js?v=2"></script>
+<script src="alfirdows-account.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -585,6 +586,7 @@ function drawAccount(){
   }).join('');
   var d = ACC && ACC.delete_at;
   $('delBanner').hidden = !d;
+  $('delFq').hidden = !d || FQOK;
   if (d) $('delText').textContent = t('delSched', { d: fmtDate(d) });
   $('delBtn').hidden = !!d;
 }
@@ -597,6 +599,7 @@ async function loadAccount(){
     if (r2.data && r2.data.updated_at) SYNC.fastaqim = r2.data.updated_at;
     var r3 = await C.from('alf_account').select('delete_at,created_at').maybeSingle();
     ACC = r3.data || null;
+    if (ACC && ACC.delete_at) await planner(true); /* came back after signing in to Fastaqim: cover that copy now */
   } catch (e) {}
   drawAccount();
 }
@@ -631,13 +634,18 @@ $('dlBtn').onclick = async function(){
 };
 $('delBtn').onclick = function(){ $('delConfirm').hidden = false; $('delYes').focus(); };
 $('delNo').onclick = function(){ $('delConfirm').hidden = true; $('delBtn').focus(); };
+/* Fastaqim keeps a second copy; FQOK stays false until we know that copy is scheduled too, and the banner then says what to do */
+var FQOK = !!PREVIEW && PREVIEW !== 'deleting';
+async function planner(on){ try { FQOK = await ALF.plannerDelete(on); } catch (e) { FQOK = false; } }
 $('delYes').onclick = async function(){
   var when = new Date(Date.now() + 30 * 864e5).toISOString();
   if (!PREVIEW) { var r = await C.from('alf_account').upsert({ user_id: U.id, delete_at: when }, { onConflict: 'user_id' }); if (r.error) { $('delConfirm').querySelector('p').textContent = errText(r.error); return; } }
+  if (!PREVIEW) await planner(true);
   ACC = Object.assign({}, ACC, { delete_at: when }); $('delConfirm').hidden = true; drawAccount(); window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 $('keepBtn').onclick = async function(){
   if (!PREVIEW) { var r = await C.from('alf_account').update({ delete_at: null }).eq('user_id', U.id); if (r.error) return; }
+  if (!PREVIEW) await planner(false);
   ACC = Object.assign({}, ACC, { delete_at: null }); drawAccount();
 };
 
