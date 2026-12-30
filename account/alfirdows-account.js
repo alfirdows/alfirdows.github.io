@@ -248,6 +248,67 @@
     return { sync: sync, wipe: wipe, state: function () { var m = mark(); return { on: !!USER && syncOn() && !get(OFF), at: m && m.at, asking: asking, email: USER && USER.email || '' }; } };
   }
 
+  /* ---------- Fastaqim's own copy ----------
+     Fastaqim also keeps a copy of each person's planner in Google Firebase, with its own sign-in on this device (the same
+     address, so it can be seen from here). Signing out and deleting the account must cover that copy too. */
+  var FB = {
+    user: 'fq.fbUser', /* set by Fastaqim while someone is signed in there */
+    lib: CFG.origin + '/fastaqim/vendor/firebase-12.19.0.js',
+    app: { apiKey: 'AIzaSyBbi1U99pBHCa2NRrsB1_v65nWksUqKNIo', authDomain: 'planner-site-a6f0d.firebaseapp.com', projectId: 'planner-site-a6f0d', appId: '1:118789210584:web:475f9f8a40deb19c75f2ad' } /* public by design; same as fastaqim/fq-fb.js */
+  };
+  function fbSaved() { try { return JSON.parse(localStorage.getItem(FB.user) || 'null'); } catch (e) { return null; } }
+  /* works with no internet; Fastaqim pages open in other tabs notice by themselves */
+  function fbSignOut() {
+    try { Object.keys(localStorage).forEach(function (k) { if (k === FB.user || k.indexOf('firebase:authUser:') === 0) localStorage.removeItem(k); }); } catch (e) {}
+    return new Promise(function (ok) {
+      setTimeout(ok, 2000);
+      try {
+        var q = indexedDB.open('firebaseLocalStorageDb'), fresh = false;
+        q.onupgradeneeded = function () { fresh = true; q.transaction.abort(); }; /* never signed in here: do not leave an empty database behind */
+        q.onerror = ok;
+        q.onsuccess = function () {
+          var d = q.result;
+          if (fresh || !d.objectStoreNames.contains('firebaseLocalStorage')) { d.close(); return ok(); }
+          var x = d.transaction('firebaseLocalStorage', 'readwrite'), st = x.objectStore('firebaseLocalStorage'), a = st.getAllKeys();
+          a.onsuccess = function () { a.result.forEach(function (k) { if (String(k).indexOf('firebase:authUser:') === 0) st.delete(k); }); };
+          x.oncomplete = x.onerror = x.onabort = function () { d.close(); ok(); };
+        };
+      } catch (e) { ok(); }
+    });
+  }
+  var FBP = null;
+  function fbOpen() {
+    if (FBP) return FBP;
+    FBP = (async function () {
+      if (!window.FBSDK) await load(FB.lib);
+      var F = window.FBSDK, app = F.initializeApp(FB.app), auth = F.initializeAuth(app, { persistence: [F.indexedDBLocalPersistence, F.browserLocalPersistence] });
+      var db = F.initializeFirestore(app, { localCache: F.memoryLocalCache() });
+      try { if (localStorage.getItem('fq.fbEmu')) { F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); } } catch (e) {} /* local tests only, same switch as Fastaqim */
+      var u = await new Promise(function (ok) { var off = F.onAuthStateChanged(auth, function (x) { setTimeout(function () { off(); }, 0); ok(x); }); });
+      return { F: F, db: db, u: u };
+    })();
+    FBP.catch(function () { FBP = null; });
+    return FBP;
+  }
+  function late(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new TypeError('Failed to fetch')); }, ms); })]); }
+  /* Schedules (on = true) or cancels the deletion of the Fastaqim data, in the same way as Fastaqim's own "Delete my account".
+     Resolves to true when the Firebase copy was reached, false when nobody is signed in to Fastaqim here under this account. */
+  async function plannerDelete(on) {
+    var c = await client(), at = Date.now(), r = await c.from('fastaqim_state').select('state').eq('user_id', USER.id).maybeSingle();
+    if (r.error) throw r.error;
+    function change(st) { st = Object.assign({}, st || {}); if (!on) delete st.deletedAt; else if (!st.deletedAt) st.deletedAt = at; return st; }
+    if (r.data) { r = await c.from('fastaqim_state').update({ state: change(r.data.state) }).eq('user_id', USER.id); if (r.error) throw r.error; }
+    if (!fbSaved()) return false;
+    var f = await late(fbOpen(), 15000);
+    if (!f.u || (f.u.email || '').toLowerCase() !== (USER.email || '').toLowerCase()) return false;
+    var ref = f.F.doc(f.db, 'users', f.u.uid), d = await late(f.F.getDoc(ref), 15000);
+    if (d.exists()) {
+      var st = JSON.parse(d.data().state || '{}') || {};
+      if (!!st.deletedAt !== !!on) await late(f.F.setDoc(ref, { state: JSON.stringify(change(st)), updated_at: new Date().toISOString() }, { merge: true }), 15000);
+    }
+    return true;
+  }
+
   function signInUrl(next) {
     var n = safeNext(next || location.href);
     return CFG.page + (n && n.indexOf(CFG.page) !== 0 ? '?next=' + encodeURIComponent(n) : '');
@@ -262,9 +323,10 @@
     signIn: function (next) { location.assign(signInUrl(next)); },
     signOut: async function (all) {
       try { var c = await client(), r = await c.auth.signOut({ scope: all ? 'global' : 'local' }); if (r.error && !all) await c.auth.signOut({ scope: 'local' }); } catch (e) {}
+      await fbSignOut();
       STORE.removeItem(SKEY); USER = null; emit(); /* always signs out here, even with no internet */
     },
-    load: loadSite, save: save, track: track,
+    load: loadSite, save: save, track: track, plannerDelete: plannerDelete,
     setRemember: function (keep) { try { localStorage.setItem(REM, keep ? '1' : '0'); } catch (e) {} },
     _setPreviewUser: function (u) { USER = u; emit(); } /* used only by the account page's ?preview mode */
   };
